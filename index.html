@@ -62,25 +62,48 @@
 
         <!-- Action Buttons -->
         <div class="flex items-center gap-2">
-          <button onclick="openTicketModal(null, true)" class="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-rose-700 bg-rose-50 border border-rose-200 rounded-xl hover:bg-rose-100 active:scale-95 transition cursor-pointer">
-            <i data-lucide="life-buoy" class="w-4 h-4"></i>
-            <span class="hidden sm:inline">แจ้งปัญหาอุปกรณ์</span>
-            <span class="sm:hidden">แจ้งซ่อม</span>
-          </button>
-          <button onclick="openSetupModal()" class="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 active:scale-95 transition cursor-pointer">
-            <i data-lucide="database" class="w-4 h-4 text-emerald-600"></i>
-            <span class="hidden sm:inline">ตั้งค่า Google Sheet</span>
-            <span class="sm:hidden">ตั้งค่า</span>
-          </button>
-          <button id="primaryAddBtn" onclick="handlePrimaryAdd()" class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-xl hover:bg-indigo-700 shadow-sm shadow-indigo-200 active:scale-95 transition cursor-pointer">
-            <i data-lucide="plus" class="w-4 h-4"></i>
-            <span id="primaryAddText">เพิ่มอุปกรณ์</span>
-          </button>
+          <!-- ปุ่มสำหรับผู้ใช้งานทั่วไป (ยังไม่ล็อกอิน) -->
+          <div id="guestHeaderActions" class="flex items-center gap-2">
+            <button onclick="openTicketModal(null, true)" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-white bg-rose-600 rounded-xl hover:bg-rose-700 shadow-sm shadow-rose-200 active:scale-95 transition cursor-pointer">
+              <i data-lucide="life-buoy" class="w-4 h-4"></i>
+              <span>แจ้งปัญหาอุปกรณ์</span>
+            </button>
+            <button onclick="openLoginModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-xl hover:bg-indigo-100 active:scale-95 transition cursor-pointer">
+              <i data-lucide="log-in" class="w-4 h-4"></i>
+              <span>เข้าสู่ระบบ IT Admin</span>
+            </button>
+          </div>
+
+          <!-- ปุ่มสำหรับเจ้าหน้าที่ IT (ล็อกอินแล้ว) -->
+          <div id="adminHeaderActions" class="hidden flex flex-wrap items-center gap-2">
+            <span id="adminUserBadge" class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-100 rounded-xl">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+              <span id="adminDisplayName">IT Admin</span>
+            </span>
+            <button onclick="openTicketModal(null, true)" class="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-rose-700 bg-rose-50 border border-rose-200 rounded-xl hover:bg-rose-100 active:scale-95 transition cursor-pointer">
+              <i data-lucide="life-buoy" class="w-4 h-4"></i>
+              <span class="hidden sm:inline">แจ้งปัญหาอุปกรณ์</span>
+              <span class="sm:hidden">แจ้งซ่อม</span>
+            </button>
+            <button onclick="openSetupModal()" class="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 active:scale-95 transition cursor-pointer">
+              <i data-lucide="database" class="w-4 h-4 text-emerald-600"></i>
+              <span class="hidden sm:inline">ตั้งค่า & บัญชี</span>
+              <span class="sm:hidden">ตั้งค่า</span>
+            </button>
+            <button id="primaryAddBtn" onclick="handlePrimaryAdd()" class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-xl hover:bg-indigo-700 shadow-sm shadow-indigo-200 active:scale-95 transition cursor-pointer">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span id="primaryAddText">เพิ่มอุปกรณ์</span>
+            </button>
+            <button onclick="logoutAdmin()" title="ออกจากระบบ" class="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl active:scale-95 transition cursor-pointer">
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+              <span class="hidden md:inline">ออก</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      <!-- Navigation Tabs -->
-      <nav class="flex items-center gap-1 -mb-px overflow-x-auto no-scrollbar pt-1" aria-label="Tabs">
+      <!-- Navigation Tabs (แสดงเฉพาะเมื่อล็อกอินเป็น IT Admin) -->
+      <nav id="mainNavTabs" class="hidden flex items-center gap-1 -mb-px overflow-x-auto no-scrollbar pt-1" aria-label="Tabs">
         <button onclick="switchTab('assets')" id="tab-assets" class="tab-btn inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-indigo-600 text-indigo-600 whitespace-nowrap transition cursor-pointer">
           <i data-lucide="laptop" class="w-4 h-4"></i>
           <span>ทะเบียนอุปกรณ์</span>
@@ -119,8 +142,69 @@
       <span>กำลังซิงค์ข้อมูลกับ Google Sheets...</span>
     </div>
 
+    <!-- ==================== GUEST VIEW: PUBLIC HELPDESK PORTAL (ไม่ต้องล็อกอิน) ==================== -->
+    <div id="guestView" class="space-y-6">
+      <!-- Self-Service Hero Banner -->
+      <section class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-lg">
+        <div class="max-w-3xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-indigo-100 text-xs font-medium backdrop-blur-sm">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>บริการแจ้งซ่อมอุปกรณ์ไอทีสำหรับพนักงาน (ไม่ต้องเข้าสู่ระบบ)</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold leading-snug">
+            พบปัญหาการใช้งานอุปกรณ์ไอทีใช่ไหม?
+          </h2>
+          <p class="text-sm sm:text-base text-indigo-100 leading-relaxed">
+            สามารถแจ้งซ่อมคอมพิวเตอร์ โน้ตบุ๊ก ปริ้นเตอร์ อินเทอร์เน็ต หรืออุปกรณ์สำนักงานได้ทันที พร้อมติดตามความคืบหน้าการแก้ไขได้ด้านล่าง
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button onclick="openTicketModal(null, true)" class="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-rose-600 hover:bg-rose-500 rounded-xl shadow-md shadow-rose-950/30 active:scale-95 transition cursor-pointer">
+              <i data-lucide="life-buoy" class="w-5 h-5"></i>
+              <span>แจ้งปัญหาอุปกรณ์ทันที</span>
+            </button>
+            <button onclick="openLoginModal()" class="inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl transition cursor-pointer">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+              <span>เข้าสู่ระบบสำหรับทีม IT</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Public Repair Ticket Tracker (Read-only) -->
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="search-check" class="w-5 h-5 text-indigo-600"></i>
+              <span>ติดตามสถานะการแจ้งซ่อม</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">ค้นหาด้วยรหัสทรัพย์สิน ชื่ออุปกรณ์ ชื่อผู้แจ้ง หรืออาการเสีย</p>
+          </div>
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <div class="relative flex-1 sm:w-72">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input type="text" id="guestTicketSearch" oninput="renderGuestTickets()" placeholder="ค้นหาใบแจ้งซ่อม..." class="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition">
+            </div>
+            <button onclick="loadData()" title="อัปเดตสถานะล่าสุด" class="p-2 text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer shrink-0">
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="guestTicketList" class="divide-y divide-slate-100"></div>
+
+        <div id="guestTicketEmpty" class="hidden py-12 px-4 text-center">
+          <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-2">
+            <i data-lucide="inbox" class="w-6 h-6"></i>
+          </div>
+          <p class="text-sm font-medium text-slate-700">ยังไม่มีรายการแจ้งซ่อมในระบบ</p>
+          <p class="text-xs text-slate-500 mt-1">หากพบปัญหาอุปกรณ์ สามารถกดปุ่ม "แจ้งปัญหาอุปกรณ์ทันที" ด้านบนได้เลย</p>
+        </div>
+      </section>
+    </div>
+
     <!-- ==================== VIEW 1: ASSETS ==================== -->
-    <div id="view-assets" class="space-y-6">
+    <div id="view-assets" class="hidden space-y-6">
     <!-- KPI Summary Cards -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
       <!-- Total -->
@@ -1199,13 +1283,35 @@
             <span>* หากเว้นว่างไว้ ระบบจะทำงานในโหมดทดสอบ (Local Storage)</span>
             <button onclick="clearGasUrl()" class="text-rose-600 hover:underline font-medium cursor-pointer">กลับไปใช้โหมดทดสอบ</button>
           </div>
+          <div id="shareEmployeeLinkWrap" class="hidden pt-2 border-t border-emerald-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span class="text-xs text-emerald-900">ส่งลิงก์นี้ให้พนักงานเปิดหน้าแจ้งซ่อม (เชื่อมต่อชีตให้อัตโนมัติ):</span>
+            <button type="button" onclick="copyEmployeeShareLink()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-emerald-800 bg-white border border-emerald-300 hover:bg-emerald-100 rounded-lg transition cursor-pointer shrink-0">
+              <i data-lucide="share-2" class="w-3.5 h-3.5"></i> คัดลอกลิงก์สำหรับพนักงาน
+            </button>
+          </div>
+        </div>
+
+        <!-- Admin Account / Password Settings -->
+        <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center gap-2 text-sm font-bold text-indigo-950">
+            <i data-lucide="key-round" class="w-4 h-4 text-indigo-600"></i>
+            <span>ตั้งค่าบัญชีเข้าสู่ระบบผู้ดูแล (IT Admin Login)</span>
+          </div>
+          <form onsubmit="handleChangeAdminPassword(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input type="text" id="adminSettingUser" required placeholder="ชื่อผู้ใช้ (Username)" class="px-3 py-2 text-sm bg-white border border-indigo-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <input type="password" id="adminSettingPass" required minlength="4" placeholder="รหัสผ่านใหม่ (อย่างน้อย 4 ตัว)" class="px-3 py-2 text-sm bg-white border border-indigo-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <button type="submit" id="saveAdminCredBtn" class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm transition cursor-pointer">
+              อัปเดตรหัสผ่าน
+            </button>
+          </form>
+          <p class="text-xs text-indigo-800">* หากเชื่อมต่อ Google Sheets ระบบจะบันทึกรหัสผ่านไว้ในชีต <strong>Users</strong> เพื่อใช้ล็อกอินจากเครื่องอื่นได้ด้วย</p>
         </div>
 
         <!-- Step-by-Step Guide -->
         <div class="space-y-4">
           <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
             <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs">1</span>
-            สร้าง Google Sheets และติดตั้งโค้ด Apps Script (รองรับครบ 5 ชีตอัตโนมัติ)
+            สร้าง Google Sheets และติดตั้งโค้ด Apps Script (รองรับครบ 6 ชีตอัตโนมัติ)
           </h3>
           <ol class="list-decimal list-inside text-sm text-slate-600 space-y-1.5 pl-2">
             <li>สร้างไฟล์ <strong>Google Sheets</strong> ใหม่ จากนั้นไปที่เมนู <strong>ส่วนขยาย (Extensions) &gt; Apps Script</strong></li>
@@ -1241,6 +1347,10 @@
   maintenance: {
     name: 'Maintenance',
     headers: ['id', 'date', 'assetId', 'assetTag', 'assetName', 'type', 'summary', 'parts', 'technician', 'cost', 'nextDueDate', 'notes', 'updatedAt']
+  },
+  users: {
+    name: 'Users',
+    headers: ['id', 'username', 'password', 'displayName', 'role', 'updatedAt']
   }
 };
 
@@ -1252,6 +1362,9 @@ function getSheetByEntity(entity) {
     sheet = ss.insertSheet(cfg.name);
     sheet.appendRow(cfg.headers);
     sheet.getRange(1, 1, 1, cfg.headers.length).setFontWeight('bold');
+    if (entity === 'users') {
+      sheet.appendRow(['USR-1', 'admin', 'admin1234', 'ผู้ดูแลระบบ IT', 'Admin', Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd')]);
+    }
   } else {
     const lastCol = Math.max(sheet.getLastColumn(), 1);
     const existingHeaders = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
@@ -1363,6 +1476,67 @@ function createJsonResponse(obj) {
     </div>
   </div>
 
+  <!-- ==================== MODAL: IT ADMIN LOGIN ==================== -->
+  <div id="loginModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-base font-bold text-slate-900">เข้าสู่ระบบ IT Admin</h2>
+            <p class="text-xs text-slate-500">สำหรับจัดการทะเบียนอุปกรณ์และปิดงานซ่อม</p>
+          </div>
+        </div>
+        <button onclick="closeLoginModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200 transition cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleLogin(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อผู้ใช้ (Username)</label>
+          <div class="relative">
+            <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="loginUsername" required autocomplete="username" placeholder="กรอกชื่อผู้ใช้" class="w-full pl-10 pr-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">รหัสผ่าน (Password)</label>
+          <div class="relative">
+            <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="กรอกรหัสผ่าน" class="w-full pl-10 pr-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+            <input type="checkbox" id="loginRemember" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+            <span>จดจำการเข้าสู่ระบบในเครื่องนี้</span>
+          </label>
+        </div>
+
+        <div id="defaultCredHint" class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800 flex items-start gap-2">
+          <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+          <div>
+            <strong>บัญชีเริ่มต้นสำหรับทดสอบ:</strong><br>
+            Username: <code class="bg-amber-100 px-1 rounded font-bold">admin</code> | Password: <code class="bg-amber-100 px-1 rounded font-bold">admin1234</code>
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeLoginModal()" class="px-4 py-2.5 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer">ยกเลิก</button>
+          <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm transition cursor-pointer">
+            <i data-lucide="log-in" class="w-4 h-4"></i>
+            <span>เข้าสู่ระบบ</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
   <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
 
@@ -1375,6 +1549,8 @@ function createJsonResponse(obj) {
     const STORAGE_KEY_TX = 'it_asset_demo_transactions';
     const STORAGE_KEY_TICKETS = 'it_asset_demo_tickets';
     const STORAGE_KEY_MAINT = 'it_asset_demo_maintenance';
+    const STORAGE_KEY_AUTH = 'it_asset_auth_user';
+    const STORAGE_KEY_LOCAL_ADMIN = 'it_asset_local_admin';
 
     // Global State
     let assets = [];
@@ -1382,13 +1558,279 @@ function createJsonResponse(obj) {
     let transactions = [];
     let tickets = [];
     let maintenanceLogs = [];
+    let sheetUsers = [];
+    let currentUser = null;
     let activeTab = 'assets';
     let deleteTarget = null;
     let selectedAssetIds = new Set();
     let isAutoGeneratedTag = false;
 
+    // ==================== AUTHENTICATION & ACCESS CONTROL ====================
+    function getLocalAdminAccount() {
+      const saved = localStorage.getItem(STORAGE_KEY_LOCAL_ADMIN);
+      if (saved) {
+        try { return JSON.parse(saved); } catch (e) {}
+      }
+      return { id: 'USR-1', username: 'admin', password: 'admin1234', displayName: 'ผู้ดูแลระบบ IT', role: 'Admin' };
+    }
+
+    function initAuth() {
+      const raw = sessionStorage.getItem(STORAGE_KEY_AUTH) || localStorage.getItem(STORAGE_KEY_AUTH);
+      if (raw) {
+        try { currentUser = JSON.parse(raw); } catch (e) { currentUser = null; }
+      }
+      renderAuthUI();
+    }
+
+    function requireAdmin() {
+      if (!currentUser) {
+        showToast('กรุณาเข้าสู่ระบบ IT Admin ก่อนจัดการส่วนนี้', 'info');
+        openLoginModal();
+        return false;
+      }
+      return true;
+    }
+
+    function openLoginModal() {
+      document.getElementById('loginUsername').value = '';
+      document.getElementById('loginPassword').value = '';
+      const localAcc = getLocalAdminAccount();
+      const isDefault = localAcc.username === 'admin' && localAcc.password === 'admin1234' && sheetUsers.length === 0;
+      document.getElementById('defaultCredHint').classList.toggle('hidden', !isDefault);
+      document.getElementById('loginModal').classList.remove('hidden');
+      lucide.createIcons();
+      setTimeout(() => document.getElementById('loginUsername').focus(), 50);
+    }
+
+    function closeLoginModal() {
+      document.getElementById('loginModal').classList.add('hidden');
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const username = document.getElementById('loginUsername').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const remember = document.getElementById('loginRemember').checked;
+
+      let matchedUser = null;
+      if (sheetUsers.length > 0) {
+        matchedUser = sheetUsers.find(u =>
+          String(u.username || '').trim().toLowerCase() === username.toLowerCase() &&
+          String(u.password || '') === password
+        );
+      } else {
+        const localAcc = getLocalAdminAccount();
+        if (localAcc.username.toLowerCase() === username.toLowerCase() && localAcc.password === password) {
+          matchedUser = localAcc;
+        }
+      }
+
+      if (!matchedUser) {
+        showToast('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง', 'error');
+        return;
+      }
+
+      currentUser = {
+        id: matchedUser.id || 'USR-1',
+        username: matchedUser.username,
+        displayName: matchedUser.displayName || matchedUser.username,
+        role: matchedUser.role || 'Admin'
+      };
+
+      const serialized = JSON.stringify(currentUser);
+      if (remember) {
+        localStorage.setItem(STORAGE_KEY_AUTH, serialized);
+      } else {
+        sessionStorage.setItem(STORAGE_KEY_AUTH, serialized);
+      }
+
+      closeLoginModal();
+      renderAuthUI();
+      switchTab('assets');
+      showToast(`ยินดีต้อนรับ, ${currentUser.displayName}`, 'success');
+    }
+
+    function logoutAdmin() {
+      currentUser = null;
+      sessionStorage.removeItem(STORAGE_KEY_AUTH);
+      localStorage.removeItem(STORAGE_KEY_AUTH);
+      renderAuthUI();
+      renderAll();
+      showToast('ออกจากระบบเรียบร้อยแล้ว', 'info');
+    }
+
+    function renderAuthUI() {
+      const isLoggedIn = Boolean(currentUser);
+      const guestActions = document.getElementById('guestHeaderActions');
+      const adminActions = document.getElementById('adminHeaderActions');
+      const navTabs = document.getElementById('mainNavTabs');
+      const guestView = document.getElementById('guestView');
+      const views = ['view-assets', 'view-tickets', 'view-maintenance', 'view-schedules', 'view-transactions'];
+
+      if (guestActions) guestActions.classList.toggle('hidden', isLoggedIn);
+      if (adminActions) adminActions.classList.toggle('hidden', !isLoggedIn);
+      if (navTabs) navTabs.classList.toggle('hidden', !isLoggedIn);
+      if (guestView) guestView.classList.toggle('hidden', isLoggedIn);
+
+      if (isLoggedIn) {
+        const nameEl = document.getElementById('adminDisplayName');
+        if (nameEl) nameEl.textContent = currentUser.displayName || currentUser.username;
+        views.forEach(vId => {
+          const el = document.getElementById(vId);
+          if (el) el.classList.toggle('hidden', vId !== `view-${activeTab}`);
+        });
+      } else {
+        views.forEach(vId => {
+          const el = document.getElementById(vId);
+          if (el) el.classList.add('hidden');
+        });
+        renderGuestTickets();
+      }
+      lucide.createIcons();
+    }
+
+    function renderGuestTickets() {
+      const q = (document.getElementById('guestTicketSearch')?.value || '').toLowerCase().trim();
+      const filtered = tickets.filter(t => {
+        return !q || [t.assetTag, t.assetName, t.reporter, t.department, t.issue, t.status]
+          .some(v => (v || '').toLowerCase().includes(q));
+      });
+
+      const listEl = document.getElementById('guestTicketList');
+      const emptyEl = document.getElementById('guestTicketEmpty');
+      if (!listEl || !emptyEl) return;
+
+      if (!currentUser) {
+        const footer = document.getElementById('recordCountFooter');
+        if (footer) footer.textContent = `แสดงสถานะใบแจ้งซ่อม ${filtered.length} รายการ`;
+      }
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+      emptyEl.classList.add('hidden');
+
+      const getStatusBadge = (st) => {
+        if (st === 'แก้ไขแล้ว') return '<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">แก้ไขแล้ว</span>';
+        if (st === 'กำลังแก้ไข' || st === 'รออะไหล่/ส่งศูนย์') return `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">${escapeHtml(st)}</span>`;
+        return '<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">รอตรวจสอบ</span>';
+      };
+
+      listEl.innerHTML = filtered.map(t => `
+        <div class="p-4 sm:p-5 hover:bg-slate-50/70 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">${escapeHtml(t.assetTag)}</span>
+              <span class="font-semibold text-sm text-slate-900">${escapeHtml(t.assetName)}</span>
+              <span class="text-xs text-slate-400">• แจ้งเมื่อ ${formatDateDisplay(t.date)}</span>
+            </div>
+            <p class="text-sm text-slate-700">${escapeHtml(t.issue)}</p>
+            <div class="text-xs text-slate-500">
+              ผู้แจ้ง: <span class="font-medium text-slate-700">${escapeHtml(t.reporter)}</span>
+              ${t.technician ? ` • ผู้ดูแล: <span class="text-slate-700">${escapeHtml(t.technician)}</span>` : ''}
+            </div>
+            ${t.resolution ? `<div class="text-xs text-emerald-700 bg-emerald-50/80 px-2.5 py-1 rounded-lg inline-block mt-1">ผลการแก้ไข: ${escapeHtml(t.resolution)}</div>` : ''}
+          </div>
+          <div class="shrink-0 self-start sm:self-center">
+            ${getStatusBadge(t.status)}
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    async function handleChangeAdminPassword(event) {
+      event.preventDefault();
+      if (!requireAdmin()) return;
+
+      const newUsername = document.getElementById('adminSettingUser').value.trim();
+      const newPassword = document.getElementById('adminSettingPass').value;
+      if (!newUsername || !newPassword) return;
+
+      const btn = document.getElementById('saveAdminCredBtn');
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'กำลังบันทึก...';
+
+      try {
+        const url = getGasUrl();
+        const todayIso = new Date().toISOString().split('T')[0];
+
+        if (url) {
+          const existing = sheetUsers.find(u => String(u.id) === String(currentUser.id)) || sheetUsers[0];
+          const userPayload = {
+            id: existing ? existing.id : 'USR-1',
+            username: newUsername,
+            password: newPassword,
+            displayName: (existing && existing.displayName) || 'ผู้ดูแลระบบ IT',
+            role: 'Admin',
+            updatedAt: todayIso
+          };
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              entity: 'users',
+              action: existing ? 'update' : 'create',
+              data: userPayload
+            })
+          });
+          const result = await res.json();
+          if (result.status !== 'success') throw new Error(result.message || 'อัปเดตรหัสผ่านใน Google Sheets ไม่สำเร็จ');
+          if (existing) {
+            const idx = sheetUsers.findIndex(u => String(u.id) === String(existing.id));
+            if (idx !== -1) sheetUsers[idx] = userPayload;
+          } else {
+            sheetUsers.push(userPayload);
+          }
+        } else {
+          const localAcc = { ...getLocalAdminAccount(), username: newUsername, password: newPassword };
+          localStorage.setItem(STORAGE_KEY_LOCAL_ADMIN, JSON.stringify(localAcc));
+        }
+
+        currentUser = { ...currentUser, username: newUsername };
+        if (localStorage.getItem(STORAGE_KEY_AUTH)) {
+          localStorage.setItem(STORAGE_KEY_AUTH, JSON.stringify(currentUser));
+        } else {
+          sessionStorage.setItem(STORAGE_KEY_AUTH, JSON.stringify(currentUser));
+        }
+
+        document.getElementById('adminSettingPass').value = '';
+        showToast('อัปเดตชื่อผู้ใช้และรหัสผ่านเรียบร้อยแล้ว', 'success');
+      } catch (err) {
+        showToast('เกิดข้อผิดพลาด: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origText;
+      }
+    }
+
+    function copyEmployeeShareLink() {
+      const gasUrl = getGasUrl();
+      if (!gasUrl) return;
+      const baseUrl = window.location.origin + window.location.pathname;
+      const shareUrl = `${baseUrl}?gasUrl=${encodeURIComponent(gasUrl)}`;
+      const textarea = document.createElement('textarea');
+      textarea.value = shareUrl;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('คัดลอกลิงก์สำหรับพนักงานแจ้งซ่อมแล้ว!', 'success');
+      } catch (err) {
+        showToast('ไม่สามารถคัดลอกลิงก์ได้', 'error');
+      }
+      document.body.removeChild(textarea);
+    }
+
     /**
-     * ดึง URL ของ Google Apps Script จาก LocalStorage
+     * ดึง URL ของ Google Apps Script จาก LocalStorage หรือพารามิเตอร์ URL
      */
     function getGasUrl() {
       return (localStorage.getItem(STORAGE_KEY_URL) || '').trim();
@@ -1413,6 +1855,7 @@ function createJsonResponse(obj) {
      * สลับแท็บหน้าจอหลัก
      */
     function switchTab(tab) {
+      if (!requireAdmin()) return;
       activeTab = tab;
       const tabs = ['assets', 'tickets', 'maintenance', 'schedules', 'transactions'];
       const addLabels = {
@@ -1447,8 +1890,12 @@ function createJsonResponse(obj) {
      * กดปุ่มเพิ่มข้อมูลหลักตามแท็บที่เปิดอยู่
      */
     function handlePrimaryAdd() {
+      if (activeTab === 'tickets') {
+        openTicketModal(null, true);
+        return;
+      }
+      if (!requireAdmin()) return;
       if (activeTab === 'assets') openAssetModal();
-      else if (activeTab === 'tickets') openTicketModal(null, true);
       else if (activeTab === 'maintenance') openMaintenanceModal();
       else if (activeTab === 'schedules') openScheduleModal();
       else if (activeTab === 'transactions') openTxModal();
@@ -1630,7 +2077,8 @@ function createJsonResponse(obj) {
           transactions = Array.isArray(data.transactions) ? data.transactions : [];
           tickets = Array.isArray(data.tickets) ? data.tickets : [];
           maintenanceLogs = Array.isArray(data.maintenance) ? data.maintenance : [];
-          showToast('ซิงค์ข้อมูลกับ Google Sheets เรียบร้อยแล้ว', 'success');
+          sheetUsers = Array.isArray(data.users) ? data.users : [];
+          if (currentUser) showToast('ซิงค์ข้อมูลกับ Google Sheets เรียบร้อยแล้ว', 'success');
         } catch (error) {
           console.error('Load error:', error);
           showToast('เชื่อมต่อ Google Sheets ไม่สำเร็จ: ' + error.message, 'error');
@@ -1668,6 +2116,7 @@ function createJsonResponse(obj) {
      */
     function renderAll() {
       updateNavBadges();
+      renderGuestTickets();
       renderAssets();
       renderSchedules();
       renderTransactions();
@@ -2045,6 +2494,7 @@ function createJsonResponse(obj) {
     }
 
     function openAssetModal(id = null) {
+      if (!requireAdmin()) return;
       document.getElementById('assetForm').reset();
       refreshLocationOptions();
       isAutoGeneratedTag = false;
@@ -2286,6 +2736,7 @@ function createJsonResponse(obj) {
     }
 
     function openScheduleModal(id = null) {
+      if (!requireAdmin()) return;
       document.getElementById('scheduleForm').reset();
       populateAssetDropdowns();
       if (id) {
@@ -2533,6 +2984,7 @@ function createJsonResponse(obj) {
     }
 
     function openTxModal(id = null) {
+      if (!requireAdmin()) return;
       document.getElementById('txForm').reset();
       populateAssetDropdowns();
       refreshLocationOptions();
@@ -2800,8 +3252,12 @@ function createJsonResponse(obj) {
     }
 
     function openTicketModal(id = null, isNewReport = false) {
+      if (id && !requireAdmin()) return;
       document.getElementById('ticketForm').reset();
       populateAssetDropdowns();
+      const resSection = document.getElementById('tkResolutionSection');
+      if (resSection) resSection.classList.toggle('hidden', !currentUser);
+
       if (id) {
         const item = tickets.find(t => String(t.id) === String(id));
         if (!item) return;
@@ -2884,7 +3340,7 @@ function createJsonResponse(obj) {
         }
         if (!url) localStorage.setItem(STORAGE_KEY_TICKETS, JSON.stringify(tickets));
 
-        if (document.getElementById('tkSyncAssetCheck').checked && asset) {
+        if (currentUser && document.getElementById('tkSyncAssetCheck').checked && asset) {
           const aIdx = assets.findIndex(a => String(a.id) === String(assetId));
           if (aIdx !== -1) {
             let newStatus = assets[aIdx].status;
@@ -3001,6 +3457,7 @@ function createJsonResponse(obj) {
     }
 
     function openMaintenanceModal(id = null) {
+      if (!requireAdmin()) return;
       document.getElementById('maintenanceForm').reset();
       populateAssetDropdowns();
       if (id) {
@@ -3094,6 +3551,7 @@ function createJsonResponse(obj) {
      * เปิด Modal ยืนยันการลบ (รองรับทั้งแบบเดี่ยวและลบอุปกรณ์หลายรายการพร้อมกัน)
      */
     function openBulkDeleteAssetsModal() {
+      if (!requireAdmin()) return;
       if (selectedAssetIds.size === 0) return;
       deleteTarget = { entity: 'assets-bulk', ids: Array.from(selectedAssetIds) };
       document.getElementById('deleteTargetText').textContent = `คุณต้องการลบอุปกรณ์ไอทีที่เลือกทั้งหมด ${selectedAssetIds.size} รายการใช่หรือไม่? การกระทำนี้ไม่สามารถย้อนกลับได้`;
@@ -3101,6 +3559,7 @@ function createJsonResponse(obj) {
     }
 
     function openDeleteModal(entity, id) {
+      if (!requireAdmin()) return;
       let label = '';
       if (entity === 'assets') {
         const item = assets.find(a => String(a.id) === String(id));
@@ -3218,7 +3677,14 @@ function createJsonResponse(obj) {
      * จัดการ Modal ตั้งค่า Google Sheets
      */
     function openSetupModal() {
-      document.getElementById('gasUrlInput').value = getGasUrl();
+      if (!requireAdmin()) return;
+      const gasUrl = getGasUrl();
+      document.getElementById('gasUrlInput').value = gasUrl;
+      const shareWrap = document.getElementById('shareEmployeeLinkWrap');
+      if (shareWrap) shareWrap.classList.toggle('hidden', !gasUrl);
+      const userInput = document.getElementById('adminSettingUser');
+      if (userInput && currentUser) userInput.value = currentUser.username || 'admin';
+      document.getElementById('adminSettingPass').value = '';
       document.getElementById('setupModal').classList.remove('hidden');
       lucide.createIcons();
     }
@@ -3392,7 +3858,14 @@ function createJsonResponse(obj) {
 
     // เริ่มต้นการทำงานเมื่อโหลดหน้าเว็บเสร็จสมบูรณ์
     window.addEventListener('DOMContentLoaded', () => {
+      // รองรับการเปิดผ่านลิงก์ที่แนบพารามิเตอร์ ?gasUrl=... สำหรับพนักงานแจ้งซ่อม
+      const params = new URLSearchParams(window.location.search);
+      const urlParam = params.get('gasUrl');
+      if (urlParam && urlParam.startsWith('https://script.google.com/')) {
+        localStorage.setItem(STORAGE_KEY_URL, urlParam.trim());
+      }
       lucide.createIcons();
+      initAuth();
       loadData();
     });
   </script>
