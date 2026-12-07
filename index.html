@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IT Asset Manager | ระบบบริหารจัดการอุปกรณ์ไอที</title>
+  <title>Hotel IT Asset Manager | ระบบบริหารจัดการอุปกรณ์ไอทีโรงแรม</title>
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   
-  <!-- Google Fonts: Inter & Noto Sans Thai สำหรับภาษาไทยที่อ่านง่ายและทันสมัย -->
+  <!-- Google Fonts: Inter & Noto Sans Thai -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -47,10 +47,10 @@
         <!-- Logo & Title -->
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-md shadow-indigo-200 shrink-0">
-            <i data-lucide="monitor-smartphone" class="w-5 h-5"></i>
+            <i data-lucide="hotel" class="w-5 h-5"></i>
           </div>
           <div>
-            <h1 class="text-lg font-bold text-slate-900 leading-tight">IT Asset Manager</h1>
+            <h1 class="text-lg font-bold text-slate-900 leading-tight">Hotel IT Asset Manager</h1>
             <div class="flex items-center gap-2 mt-0.5">
               <span id="connectionBadge" class="inline-flex items-center gap-1.5 text-xs font-medium px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
                 <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
@@ -153,13 +153,13 @@
         <div class="max-w-3xl space-y-4">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-indigo-100 text-xs font-medium backdrop-blur-sm">
             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-            <span>บริการด้านไอทีสำหรับพนักงาน (ไม่ต้องเข้าสู่ระบบ)</span>
+            <span>บริการด้านไอทีสำหรับพนักงานโรงแรม (ไม่ต้องเข้าสู่ระบบ)</span>
           </div>
           <h2 class="text-2xl sm:text-3xl font-bold leading-snug">
             ศูนย์บริการแจ้งซ่อม &amp; ขอยืมอุปกรณ์ไอที
           </h2>
           <p class="text-sm sm:text-base text-indigo-100 leading-relaxed">
-            สามารถส่งคำขอยืมอุปกรณ์ไอทีที่พร้อมใช้งาน (เช่น โน้ตบุ๊ก อุปกรณ์นำเสนอ) หรือแจ้งซ่อมอุปกรณ์ที่พบปัญหาได้ทันที พร้อมติดตามสถานะด้านล่าง
+            เลือกกรองตามโซนพื้นที่และหมวดหมู่อุปกรณ์เพื่อแจ้งซ่อมหรือส่งคำขอยืมอุปกรณ์ที่พร้อมใช้งาน (เช่น โน้ตบุ๊ก วิทยุสื่อสาร อุปกรณ์ห้องประชุม) ได้ทันที
           </p>
           <div class="flex flex-wrap items-center gap-3 pt-2">
             <button onclick="openGuestBorrowModal()" class="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-500 rounded-xl shadow-md shadow-emerald-950/30 active:scale-95 transition cursor-pointer">
@@ -202,7 +202,7 @@
                 <i data-lucide="search-check" class="w-5 h-5 text-indigo-600"></i>
                 <span>ติดตามสถานะการแจ้งซ่อม</span>
               </h3>
-              <p class="text-xs text-slate-500 mt-0.5">ค้นหาด้วยรหัสทรัพย์สิน ชื่ออุปกรณ์ ชื่อผู้แจ้ง หรืออาการเสีย</p>
+              <p class="text-xs text-slate-500 mt-0.5">ค้นหาด้วยรหัสทรัพย์สิน ชื่ออุปกรณ์ โซนสถานที่ ชื่อผู้แจ้ง หรืออาการเสีย</p>
             </div>
             <div class="flex items-center gap-2 w-full sm:w-auto">
               <div class="relative flex-1 sm:w-72">
@@ -236,7 +236,7 @@
                   <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
                   <span>อุปกรณ์ที่พร้อมให้ยืมในคลังตอนนี้ (<span id="guestAvailableAssetCount">0</span> รายการ)</span>
                 </h4>
-                <p class="text-xs text-emerald-800/80">กดปุ่ม "ขอยืมรายการนี้" เพื่อส่งคำขอยืมอุปกรณ์ได้ทันที</p>
+                <p class="text-xs text-emerald-800/80">กดปุ่ม "ขอยืม" หรือกดกรอกแบบฟอร์มเพื่อกรองตามหมวดหมู่และสถานที่ได้ทันที</p>
               </div>
               <button onclick="openGuestBorrowModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-sm transition cursor-pointer">
                 <i data-lucide="plus" class="w-3.5 h-3.5"></i>
@@ -283,7 +283,6 @@
     <div id="view-assets" class="hidden space-y-6">
     <!-- KPI Summary Cards -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      <!-- Total -->
       <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
         <div>
           <p class="text-xs sm:text-sm font-medium text-slate-500">อุปกรณ์ทั้งหมด</p>
@@ -294,7 +293,6 @@
         </div>
       </div>
 
-      <!-- In Use -->
       <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
         <div>
           <p class="text-xs sm:text-sm font-medium text-slate-500">กำลังใช้งาน</p>
@@ -305,7 +303,6 @@
         </div>
       </div>
 
-      <!-- Available -->
       <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
         <div>
           <p class="text-xs sm:text-sm font-medium text-slate-500">พร้อมใช้งาน (ว่าง)</p>
@@ -316,7 +313,6 @@
         </div>
       </div>
 
-      <!-- Repair / Broken -->
       <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center justify-between">
         <div>
           <p class="text-xs sm:text-sm font-medium text-slate-500">ส่งซ่อม / ชำรุด</p>
@@ -330,33 +326,24 @@
 
     <!-- Search, Filter & Toolbar -->
     <section class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-      <div class="flex flex-col md:flex-row gap-3">
+      <div class="flex flex-col lg:flex-row gap-3">
         <!-- Search Input -->
         <div class="relative flex-1">
           <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-          <input type="text" id="searchInput" oninput="renderAssets()" placeholder="ค้นหารหัสทรัพย์สิน, ชื่อรุ่น, Serial No., ผู้ใช้งาน, แผนก หรือสถานที่..." class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition">
+          <input type="text" id="searchInput" oninput="onAssetFilterChange()" placeholder="ค้นหารหัสทรัพย์สิน, ชื่อรุ่น, Serial No., ผู้ใช้งาน, แผนก หรือโซนสถานที่..." class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition">
         </div>
 
         <!-- Category, Location & Status Filter -->
-        <div class="grid grid-cols-1 sm:flex gap-2">
-          <select id="categoryFilter" onchange="renderAssets()" class="px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
-            <option value="">ทุกประเภท</option>
-            <option value="Laptop">Laptop / โน้ตบุ๊ก</option>
-            <option value="Desktop">Desktop / คอมพิวเตอร์ตั้งโต๊ะ</option>
-            <option value="Monitor">Monitor / จอภาพ</option>
-            <option value="Printer">Printer / เครื่องพิมพ์</option>
-            <option value="Network">Network / อุปกรณ์เครือข่าย</option>
-            <option value="Mobile">Mobile / Tablet</option>
-            <option value="Peripheral">อุปกรณ์ต่อพ่วงอื่นๆ</option>
+        <div class="grid grid-cols-1 sm:grid-cols-3 lg:flex gap-2">
+          <select id="categoryFilter" onchange="onAssetFilterChange()" class="px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+            <option value="">ทุกหมวดหมู่อุปกรณ์</option>
           </select>
 
-          <!-- Location Filter -->
-          <select id="locationFilter" onchange="renderAssets()" class="px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
-            <option value="">ทุกสถานที่</option>
+          <select id="locationFilter" onchange="onAssetFilterChange()" class="px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+            <option value="">ทุกสถานที่ / โซน</option>
           </select>
 
-          <!-- Status Filter -->
-          <select id="statusFilter" onchange="renderAssets()" class="px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+          <select id="statusFilter" onchange="onAssetFilterChange()" class="px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
             <option value="">ทุกสถานะ</option>
             <option value="กำลังใช้งาน">กำลังใช้งาน</option>
             <option value="พร้อมใช้งาน">พร้อมใช้งาน</option>
@@ -373,7 +360,7 @@
           </button>
           <button onclick="loadData()" title="รีเฟรชข้อมูล" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer">
             <i id="refreshIcon" data-lucide="refresh-cw" class="w-4 h-4"></i>
-            <span class="md:hidden">ซิงค์</span>
+            <span class="lg:hidden">ซิงค์</span>
           </button>
           <button onclick="exportToCSV()" title="ส่งออกไฟล์ CSV" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-sm font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl transition cursor-pointer">
             <i data-lucide="download" class="w-4 h-4"></i>
@@ -382,7 +369,7 @@
         </div>
       </div>
 
-      <!-- Bulk Selection Action Bar (แสดงเมื่อเลือกรายการ) -->
+      <!-- Bulk Selection Action Bar -->
       <div id="bulkAssetBar" class="hidden pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 text-sm text-indigo-900 bg-indigo-50 px-3 py-1.5 rounded-xl">
           <i data-lucide="check-square" class="w-4 h-4 text-indigo-600"></i>
@@ -412,23 +399,32 @@
               </th>
               <th class="py-3.5 px-4">รหัสทรัพย์สิน</th>
               <th class="py-3.5 px-4">อุปกรณ์ / รุ่น / S/N</th>
-              <th class="py-3.5 px-4">ประเภท</th>
+              <th class="py-3.5 px-4">หมวดหมู่</th>
               <th class="py-3.5 px-4">ผู้รับผิดชอบ / แผนก</th>
-              <th class="py-3.5 px-4">สถานที่</th>
+              <th class="py-3.5 px-4">สถานที่ / โซน</th>
               <th class="py-3.5 px-4">สถานะ</th>
               <th class="py-3.5 px-4">วันหมดประกัน</th>
               <th class="py-3.5 px-4 text-right">จัดการ</th>
             </tr>
           </thead>
-          <tbody id="assetTableBody" class="divide-y divide-slate-100 text-sm">
-            <!-- Dynamic rows injected here -->
-          </tbody>
+          <tbody id="assetTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
         </table>
       </div>
 
       <!-- Mobile Card List -->
-      <div id="assetCardList" class="md:hidden divide-y divide-slate-100">
-        <!-- Dynamic cards injected here -->
+      <div id="assetCardList" class="md:hidden divide-y divide-slate-100"></div>
+
+      <!-- Pagination Bar -->
+      <div id="assetPaginationBar" class="hidden px-4 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+        <div id="assetPageInfo">หน้า 1 จาก 1</div>
+        <div class="flex items-center gap-1.5">
+          <button id="assetPrevPageBtn" onclick="changeAssetPage(-1)" class="px-3 py-1.5 font-medium bg-white border border-slate-300 rounded-lg hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">
+            &larr; ก่อนหน้า
+          </button>
+          <button id="assetNextPageBtn" onclick="changeAssetPage(1)" class="px-3 py-1.5 font-medium bg-white border border-slate-300 rounded-lg hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">
+            ถัดไป &rarr;
+          </button>
+        </div>
       </div>
 
       <!-- Empty State -->
@@ -437,7 +433,7 @@
           <i data-lucide="package-open" class="w-8 h-8"></i>
         </div>
         <h3 class="text-base font-semibold text-slate-800">ไม่พบข้อมูลอุปกรณ์ไอที</h3>
-        <p class="text-sm text-slate-500 mt-1">ลองเปลี่ยนคำค้นหา หรือกดปุ่มด้านล่างเพื่อเริ่มต้นเพิ่มข้อมูลอุปกรณ์</p>
+        <p class="text-sm text-slate-500 mt-1">ลองเปลี่ยนคำค้นหา ตัวกรองหมวดหมู่/สถานที่ หรือกดปุ่มด้านล่างเพื่อเพิ่มอุปกรณ์ใหม่</p>
         <button onclick="openAssetModal()" class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm transition cursor-pointer">
           <i data-lucide="plus" class="w-4 h-4"></i>
           <span>เพิ่มอุปกรณ์ใหม่</span>
@@ -866,7 +862,7 @@
   <!-- Footer -->
   <footer class="bg-white border-t border-slate-200 py-4 mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
-      <p>IT Asset Manager — Open Source Web App สำหรับ GitHub Pages + Google Sheets</p>
+      <p>Hotel IT Asset Manager — Open Source Web App สำหรับ GitHub Pages + Google Sheets</p>
       <p id="recordCountFooter">แสดง 0 รายการ</p>
     </div>
   </footer>
@@ -874,7 +870,6 @@
   <!-- ==================== MODAL: ADD / EDIT ASSET ==================== -->
   <div id="assetModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-2xl shadow-xl w-full max-w-2xl overflow-hidden my-8">
-      <!-- Header -->
       <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
         <h2 id="modalTitle" class="text-lg font-bold text-slate-900">เพิ่มอุปกรณ์ไอทีใหม่</h2>
         <button onclick="closeAssetModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200 transition cursor-pointer">
@@ -882,7 +877,6 @@
         </button>
       </div>
 
-      <!-- Form -->
       <form id="assetForm" onsubmit="handleSaveAsset(event)" class="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
         <input type="hidden" id="fieldId">
 
@@ -895,33 +889,25 @@
                 + สร้างรหัสอัตโนมัติ
               </button>
             </div>
-            <input type="text" id="fieldTag" required placeholder="เช่น IT-NB-001" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <input type="text" id="fieldTag" required placeholder="เช่น IT-POS-001" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
 
           <!-- Category -->
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">ประเภทอุปกรณ์ <span class="text-rose-500">*</span></label>
-            <select id="fieldCategory" required onchange="onAssetCategoryChange()" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
-              <option value="Laptop">Laptop / โน้ตบุ๊ก</option>
-              <option value="Desktop">Desktop / คอมพิวเตอร์ตั้งโต๊ะ</option>
-              <option value="Monitor">Monitor / จอภาพ</option>
-              <option value="Printer">Printer / เครื่องพิมพ์</option>
-              <option value="Network">Network / อุปกรณ์เครือข่าย</option>
-              <option value="Mobile">Mobile / Tablet</option>
-              <option value="Peripheral">อุปกรณ์ต่อพ่วงอื่นๆ</option>
-            </select>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">หมวดหมู่อุปกรณ์ <span class="text-rose-500">*</span></label>
+            <select id="fieldCategory" required onchange="onAssetCategoryChange()" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"></select>
           </div>
 
           <!-- Device Name / Brand & Model -->
           <div class="sm:col-span-2">
             <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่ออุปกรณ์ / ยี่ห้อ / รุ่น <span class="text-rose-500">*</span></label>
-            <input type="text" id="fieldName" required placeholder="เช่น MacBook Pro 14 M3 หรือ Dell Latitude 5440" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <input type="text" id="fieldName" required placeholder="เช่น Sunmi T2s POS Terminal หรือ UniFi U6-Pro Access Point" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
 
           <!-- Serial Number -->
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Serial Number (S/N)</label>
-            <input type="text" id="fieldSerial" placeholder="เช่น C02XYZ123456" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <input type="text" id="fieldSerial" placeholder="เช่น SN2026001234" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
 
           <!-- Status -->
@@ -938,20 +924,21 @@
           <!-- Assignee -->
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">ผู้ถือครอง / ผู้รับผิดชอบ</label>
-            <input type="text" id="fieldAssignee" placeholder="เช่น สมชาย ใจดี (เว้นว่างได้)" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <input type="text" id="fieldAssignee" placeholder="เช่น เคาน์เตอร์ต้อนรับ กะเช้า (เว้นว่างได้)" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
 
           <!-- Department -->
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">แผนก</label>
-            <input type="text" id="fieldDepartment" placeholder="เช่น ฝ่ายบัญชี, ฝ่ายพัฒนาระบบ" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">แผนก / ฝ่าย</label>
+            <input type="text" id="fieldDepartment" placeholder="เช่น Front Office, F&B, Housekeeping" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
 
           <!-- Location -->
           <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-slate-700 mb-1">สถานที่ตั้ง / จุดติดตั้ง (Location)</label>
-            <input type="text" id="fieldLocation" list="locationSuggestions" placeholder="เช่น อาคาร A ชั้น 2, ห้อง Server, คลังอุปกรณ์ IT" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">สถานที่ตั้ง / โซนพื้นที่โรงแรม (Location) <span class="text-rose-500">*</span></label>
+            <input type="text" id="fieldLocation" list="locationSuggestions" required placeholder="เลือกโซนมาตรฐาน หรือพิมพ์จุดติดตั้ง เช่น ชั้นห้องพัก (Guest Floors) - ห้อง 305" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
             <datalist id="locationSuggestions"></datalist>
+            <p class="text-[11px] text-slate-400 mt-1">* ระบุโซนให้ชัดเจนเพื่อช่วยให้ตัวกรองค้นหาอุปกรณ์ในหน้าแจ้งซ่อมและยืม-คืนแสดงผลได้กระชับขึ้น</p>
           </div>
 
           <!-- Purchase Date -->
@@ -968,12 +955,11 @@
 
           <!-- Notes -->
           <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-slate-700 mb-1">หมายเหตุ / สเปกเพิ่มเติม</label>
-            <textarea id="fieldNotes" rows="2" placeholder="เช่น RAM 16GB, SSD 512GB, มีกระเป๋าและสายชาร์จครบ" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">หมายเหตุ / สเปก / IP Address</label>
+            <textarea id="fieldNotes" rows="2" placeholder="เช่น IP: 192.168.10.25, MAC: AA:BB:CC:11:22:33" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
           </div>
         </div>
 
-        <!-- Footer Buttons -->
         <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-2">
           <button type="button" onclick="closeAssetModal()" class="px-4 py-2.5 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer">
             ยกเลิก
@@ -1001,7 +987,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="sm:col-span-2">
             <label class="block text-xs font-semibold text-slate-700 mb-1">หัวข้องาน <span class="text-rose-500">*</span></label>
-            <input type="text" id="schFieldTitle" required placeholder="เช่น เปลี่ยนแบต UPS ห้อง Server หรือ ต่ออายุ License Microsoft 365" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <input type="text" id="schFieldTitle" required placeholder="เช่น เปลี่ยนแบต UPS ห้อง Server หรือ ต่ออายุระบบ PMS โรงแรม" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">ประเภทงาน <span class="text-rose-500">*</span></label>
@@ -1017,12 +1003,26 @@
             <label class="block text-xs font-semibold text-slate-700 mb-1">กำหนดวันดำเนินการ <span class="text-rose-500">*</span></label>
             <input type="date" id="schFieldDueDate" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">อุปกรณ์ที่เกี่ยวข้อง (ถ้ามี)</label>
+
+          <!-- ตัวกรองช่วยเลือกอุปกรณ์ -->
+          <div class="sm:col-span-2 bg-slate-50 border border-slate-200/80 rounded-xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-600">
+              <span class="inline-flex items-center gap-1"><i data-lucide="filter" class="w-3.5 h-3.5 text-indigo-600"></i> กรองอุปกรณ์ที่เกี่ยวข้อง (ถ้ามี)</span>
+              <span id="schAssetMatchCount" class="text-indigo-600 font-medium">พบ 0 รายการ</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <select id="schFilterLocation" onchange="filterModalAssetSelect('sch')" class="px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="">ทุกสถานที่ / โซน</option>
+              </select>
+              <select id="schFilterCategory" onchange="filterModalAssetSelect('sch')" class="px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="">ทุกหมวดหมู่อุปกรณ์</option>
+              </select>
+            </div>
             <select id="schFieldAssetTag" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
               <option value="">-- ไม่ระบุ / ภาพรวมระบบ --</option>
             </select>
           </div>
+
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">สถานะ <span class="text-rose-500">*</span></label>
             <select id="schFieldStatus" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
@@ -1035,7 +1035,7 @@
             <label class="block text-xs font-semibold text-slate-700 mb-1">ผู้รับผิดชอบ / ผู้ขาย (Vendor)</label>
             <input type="text" id="schFieldAssignee" placeholder="เช่น ทีม IT Support หรือ บริษัท ABC" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
-          <div>
+          <div class="sm:col-span-2">
             <label class="block text-xs font-semibold text-slate-700 mb-1">งบประมาณโดยประมาณ (บาท)</label>
             <input type="number" id="schFieldCost" min="0" step="any" placeholder="เช่น 15000" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
@@ -1078,27 +1078,41 @@
             <label class="block text-xs font-semibold text-slate-700 mb-1">วันที่ทำรายการ <span class="text-rose-500">*</span></label>
             <input type="date" id="txFieldDate" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-slate-700 mb-1">เลือกอุปกรณ์ <span class="text-rose-500">*</span></label>
+
+          <!-- ตัวกรองช่วยเลือกอุปกรณ์ -->
+          <div class="sm:col-span-2 bg-slate-50 border border-slate-200/80 rounded-xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-600">
+              <span class="inline-flex items-center gap-1"><i data-lucide="filter" class="w-3.5 h-3.5 text-indigo-600"></i> กรองสถานที่ &amp; หมวดหมู่เพื่อเลือกอุปกรณ์ <span class="text-rose-500">*</span></span>
+              <span id="txAssetMatchCount" class="text-indigo-600 font-medium">พบ 0 รายการ</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <select id="txFilterLocation" onchange="filterModalAssetSelect('tx')" class="px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="">ทุกสถานที่ / โซน</option>
+              </select>
+              <select id="txFilterCategory" onchange="filterModalAssetSelect('tx')" class="px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="">ทุกหมวดหมู่อุปกรณ์</option>
+              </select>
+            </div>
             <select id="txFieldAssetId" required onchange="onTxAssetChange()" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
               <option value="">-- กรุณาเลือกอุปกรณ์จากทะเบียน --</option>
             </select>
           </div>
+
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">ผู้ถือครองเดิม / ต้นทาง</label>
-            <input type="text" id="txFieldFromUser" placeholder="เช่น คลังอุปกรณ์ IT หรือ ชื่อพนักงานเดิม" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">ผู้ถือครองเดิม / โซนต้นทาง</label>
+            <input type="text" id="txFieldFromUser" placeholder="เช่น คลังอุปกรณ์ IT / ห้อง Server" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
           <div>
             <label id="txToUserLabel" class="block text-xs font-semibold text-slate-700 mb-1">ผู้ยืม / ผู้รับโอน <span class="text-rose-500">*</span></label>
-            <input type="text" id="txFieldToUser" required placeholder="เช่น วิชัย ใจดี" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <input type="text" id="txFieldToUser" required placeholder="เช่น วิชัย (ฝ่ายจัดเลี้ยง)" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">แผนกปลายทาง</label>
-            <input type="text" id="txFieldToDept" placeholder="เช่น ฝ่ายขาย, ฝ่ายบุคคล" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <input type="text" id="txFieldToDept" placeholder="เช่น Banquet, Front Office, F&B" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">สถานที่ปลายทาง</label>
-            <input type="text" id="txFieldToLocation" list="locationSuggestions" placeholder="เช่น อาคาร B ชั้น 1, ออกงานนอกสถานที่" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">สถานที่ / โซนปลายทาง</label>
+            <input type="text" id="txFieldToLocation" list="locationSuggestions" placeholder="เช่น ห้องประชุม / จัดเลี้ยง (Banquet)" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
           <div id="txDueDateWrap">
             <label class="block text-xs font-semibold text-slate-700 mb-1">กำหนดวันส่งคืน</label>
@@ -1120,14 +1134,14 @@
           </div>
           <div class="sm:col-span-2">
             <label class="block text-xs font-semibold text-slate-700 mb-1">เหตุผล / หมายเหตุ</label>
-            <textarea id="txFieldNotes" rows="2" placeholder="เช่น ยืมไปออกบูธงานสัมมนา พร้อมสายชาร์จและเมาส์" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            <textarea id="txFieldNotes" rows="2" placeholder="เช่น ยืมใช้จัดงานประชุมสัมมนา Grand Ballroom พร้อมสายชาร์จ" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
           </div>
           <div id="txSyncAssetWrap" class="sm:col-span-2 bg-indigo-50/70 border border-indigo-100 rounded-xl p-3">
             <label class="flex items-start gap-2.5 cursor-pointer">
               <input type="checkbox" id="txSyncAssetCheck" checked class="mt-0.5 rounded border-indigo-300 text-indigo-600 focus:ring-indigo-500">
               <span class="text-xs text-indigo-900">
                 <strong class="block">อัปเดตทะเบียนอุปกรณ์อัตโนมัติ</strong>
-                ปรับชื่อผู้รับผิดชอบ แผนก และสถานะของอุปกรณ์ในแท็บ "ทะเบียนอุปกรณ์" ให้ตรงกับรายการนี้ทันที
+                ปรับชื่อผู้รับผิดชอบ แผนก สถานที่ และสถานะของอุปกรณ์ในแท็บ "ทะเบียนอุปกรณ์" ให้ตรงกับรายการนี้ทันที
               </span>
             </label>
           </div>
@@ -1158,7 +1172,6 @@
       <form id="ticketForm" onsubmit="handleSaveTicket(event)" class="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
         <input type="hidden" id="tkFieldId">
 
-        <!-- ส่วนข้อมูลผู้แจ้งและอาการเสีย -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">วันที่แจ้ง <span class="text-rose-500">*</span></label>
@@ -1169,26 +1182,40 @@
             <select id="tkFieldPriority" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
               <option value="ปกติ">ปกติ (ใช้งานได้บางส่วน)</option>
               <option value="ปานกลาง">ปานกลาง (กระทบการทำงาน)</option>
-              <option value="ด่วนมาก">ด่วนมาก (ทำงานต่อไม่ได้)</option>
+              <option value="ด่วนมาก">ด่วนมาก (ทำงานต่อไม่ได้ / กระทบแขก)</option>
             </select>
           </div>
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-slate-700 mb-1">อุปกรณ์ที่พบปัญหา <span class="text-rose-500">*</span></label>
-            <select id="tkFieldAssetId" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
+
+          <!-- ตัวกรองช่วยเลือกอุปกรณ์ตามโซนและหมวดหมู่ -->
+          <div class="sm:col-span-2 bg-slate-50 border border-slate-200/80 rounded-xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-600">
+              <span class="inline-flex items-center gap-1"><i data-lucide="filter" class="w-3.5 h-3.5 text-rose-600"></i> เลือกโซนสถานที่ / หมวดหมู่ เพื่อกรองรายการอุปกรณ์ <span class="text-rose-500">*</span></span>
+              <span id="tkAssetMatchCount" class="text-indigo-600 font-medium">พบ 0 รายการ</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <select id="tkFilterLocation" onchange="filterModalAssetSelect('tk')" class="px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500">
+                <option value="">ทุกสถานที่ / โซน</option>
+              </select>
+              <select id="tkFilterCategory" onchange="filterModalAssetSelect('tk')" class="px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-rose-500">
+                <option value="">ทุกหมวดหมู่อุปกรณ์</option>
+              </select>
+            </div>
+            <select id="tkFieldAssetId" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-500 bg-white">
               <option value="">-- เลือกอุปกรณ์จากทะเบียน --</option>
             </select>
           </div>
+
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อผู้แจ้งปัญหา <span class="text-rose-500">*</span></label>
-            <input type="text" id="tkFieldReporter" required placeholder="เช่น สมหญิง รักงาน" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <input type="text" id="tkFieldReporter" required placeholder="เช่น สมหญิง (Front Office)" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">แผนก / เบอร์ติดต่อ</label>
-            <input type="text" id="tkFieldDept" placeholder="เช่น ฝ่ายบัญชี (ต่อ 104)" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">แผนก / เบอร์ภายใน</label>
+            <input type="text" id="tkFieldDept" placeholder="เช่น Front Office (ต่อ 101)" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
           <div class="sm:col-span-2">
             <label class="block text-xs font-semibold text-slate-700 mb-1">อาการเสีย / รายละเอียดปัญหา <span class="text-rose-500">*</span></label>
-            <textarea id="tkFieldIssue" required rows="2" placeholder="เช่น เปิดเครื่องไม่ติด มีเสียงร้องเตือน หรือ พิมพ์แล้วกระดาษติดบ่อย" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            <textarea id="tkFieldIssue" required rows="2" placeholder="เช่น เครื่อง POS พิมพ์ใบเสร็จไม่ออก หรือ Wi-Fi ชั้น 3 สัญญาณหลุดบ่อย" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
           </div>
         </div>
 
@@ -1222,7 +1249,7 @@
             </div>
             <div class="sm:col-span-2">
               <label class="block text-xs font-semibold text-slate-700 mb-1">สาเหตุและวิธีแก้ไขปัญหา</label>
-              <textarea id="tkFieldResolution" rows="2" placeholder="เช่น ตรวจพบแบตเตอรี่เสื่อม ทำการเปลี่ยนแบตเตอรี่ใหม่และทดสอบการสำรองไฟเรียบร้อย" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+              <textarea id="tkFieldResolution" rows="2" placeholder="เช่น รีเซ็ตพอร์ตเครื่องพิมพ์และเปลี่ยนสาย LAN ใหม่ ทดสอบพิมพ์ได้ปกติ" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
             </div>
             <div class="sm:col-span-2 bg-indigo-50/70 border border-indigo-100 rounded-xl p-3">
               <label class="flex items-start gap-2.5 cursor-pointer">
@@ -1274,12 +1301,26 @@
               <option value="อื่นๆ">อื่นๆ</option>
             </select>
           </div>
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-slate-700 mb-1">อุปกรณ์ที่ดำเนินการ <span class="text-rose-500">*</span></label>
+
+          <!-- ตัวกรองช่วยเลือกอุปกรณ์ -->
+          <div class="sm:col-span-2 bg-slate-50 border border-slate-200/80 rounded-xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-600">
+              <span class="inline-flex items-center gap-1"><i data-lucide="filter" class="w-3.5 h-3.5 text-indigo-600"></i> กรองสถานที่ &amp; หมวดหมู่เพื่อเลือกอุปกรณ์ <span class="text-rose-500">*</span></span>
+              <span id="mtAssetMatchCount" class="text-indigo-600 font-medium">พบ 0 รายการ</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <select id="mtFilterLocation" onchange="filterModalAssetSelect('mt')" class="px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="">ทุกสถานที่ / โซน</option>
+              </select>
+              <select id="mtFilterCategory" onchange="filterModalAssetSelect('mt')" class="px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="">ทุกหมวดหมู่อุปกรณ์</option>
+              </select>
+            </div>
             <select id="mtFieldAssetId" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
               <option value="">-- เลือกอุปกรณ์จากทะเบียน --</option>
             </select>
           </div>
+
           <div class="sm:col-span-2">
             <label class="block text-xs font-semibold text-slate-700 mb-1">หัวข้อ / รายการที่ทำ <span class="text-rose-500">*</span></label>
             <input type="text" id="mtFieldSummary" required placeholder="เช่น เปลี่ยนแบตเตอรี่ UPS 12V 9Ah จำนวน 4 ก้อน หรือ เพิ่ม RAM 16GB" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
@@ -1336,7 +1377,6 @@
   <!-- ==================== MODAL: GOOGLE SHEETS & GITHUB SETUP ==================== -->
   <div id="setupModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-2xl shadow-xl w-full max-w-3xl overflow-hidden my-8">
-      <!-- Header -->
       <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
         <div class="flex items-center gap-2.5">
           <i data-lucide="database" class="w-5 h-5 text-emerald-600"></i>
@@ -1364,7 +1404,7 @@
             <button onclick="clearGasUrl()" class="text-rose-600 hover:underline font-medium cursor-pointer">กลับไปใช้โหมดทดสอบ</button>
           </div>
           <div id="shareEmployeeLinkWrap" class="hidden pt-2 border-t border-emerald-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <span class="text-xs text-emerald-900">ส่งลิงก์นี้ให้พนักงานเปิดหน้าแจ้งซ่อม (เชื่อมต่อชีตให้อัตโนมัติ):</span>
+            <span class="text-xs text-emerald-900">ส่งลิงก์นี้ให้พนักงานเปิดหน้าแจ้งซ่อม/ยืมอุปกรณ์ (เชื่อมต่อชีตให้อัตโนมัติ):</span>
             <button type="button" onclick="copyEmployeeShareLink()" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-emerald-800 bg-white border border-emerald-300 hover:bg-emerald-100 rounded-lg transition cursor-pointer shrink-0">
               <i data-lucide="share-2" class="w-3.5 h-3.5"></i> คัดลอกลิงก์สำหรับพนักงาน
             </button>
@@ -1617,7 +1657,7 @@ function createJsonResponse(obj) {
     </div>
   </div>
 
-  <!-- ==================== MODAL: GUEST BORROW REQUEST (สำหรับผู้ใช้งานทั่วไป) ==================== -->
+  <!-- ==================== MODAL: GUEST BORROW REQUEST ==================== -->
   <div id="guestBorrowModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-2xl shadow-xl w-full max-w-2xl overflow-hidden my-8">
       <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-emerald-50/80">
@@ -1625,7 +1665,7 @@ function createJsonResponse(obj) {
           <i data-lucide="hand-helping" class="w-5 h-5 text-emerald-600"></i>
           <div>
             <h2 class="text-lg font-bold text-slate-900">แบบฟอร์มขอยืมอุปกรณ์ไอที</h2>
-            <p class="text-xs text-slate-500">เลือกอุปกรณ์ที่พร้อมใช้งานและระบุช่วงเวลาที่ต้องการยืม</p>
+            <p class="text-xs text-slate-500">กรองตามโซน/หมวดหมู่ เพื่อเลือกอุปกรณ์ที่พร้อมใช้งาน</p>
           </div>
         </div>
         <button onclick="closeGuestBorrowModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200 transition cursor-pointer">
@@ -1635,12 +1675,24 @@ function createJsonResponse(obj) {
 
       <form id="guestBorrowForm" onsubmit="handleSaveGuestBorrow(event)" class="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-slate-700 mb-1">เลือกอุปกรณ์ที่ต้องการยืม <span class="text-rose-500">*</span></label>
+          <!-- ตัวกรองช่วยเลือกอุปกรณ์ที่พร้อมใช้งาน -->
+          <div class="sm:col-span-2 bg-emerald-50/50 border border-emerald-200/80 rounded-xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between text-xs font-semibold text-emerald-900">
+              <span class="inline-flex items-center gap-1"><i data-lucide="filter" class="w-3.5 h-3.5 text-emerald-600"></i> กรองสถานที่ &amp; หมวดหมู่เพื่อเลือกอุปกรณ์ <span class="text-rose-500">*</span></span>
+              <span id="gbAssetMatchCount" class="text-emerald-700 font-medium">พบ 0 รายการ</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <select id="gbFilterLocation" onchange="filterModalAssetSelect('gb')" class="px-3 py-2 text-xs bg-white border border-emerald-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="">ทุกสถานที่ / โซน</option>
+              </select>
+              <select id="gbFilterCategory" onchange="filterModalAssetSelect('gb')" class="px-3 py-2 text-xs bg-white border border-emerald-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="">ทุกหมวดหมู่อุปกรณ์</option>
+              </select>
+            </div>
             <select id="gbFieldAssetId" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
               <option value="">-- กรุณาเลือกอุปกรณ์ที่พร้อมใช้งาน --</option>
             </select>
-            <p id="gbNoAvailableHint" class="hidden text-xs text-rose-600 mt-1">* ขณะนี้ไม่มีอุปกรณ์สถานะ "พร้อมใช้งาน" ว่างอยู่ในคลัง</p>
+            <p id="gbNoAvailableHint" class="hidden text-xs text-rose-600 mt-1">* ขณะนี้ไม่มีอุปกรณ์สถานะ "พร้อมใช้งาน" ในตัวกรองที่เลือก</p>
           </div>
 
           <div>
@@ -1659,18 +1711,18 @@ function createJsonResponse(obj) {
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">แผนก / เบอร์ติดต่อ <span class="text-rose-500">*</span></label>
-            <input type="text" id="gbFieldToDept" required placeholder="เช่น ฝ่ายขาย (โทร 081-xxx-xxxx)" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">แผนก / เบอร์ภายใน <span class="text-rose-500">*</span></label>
+            <input type="text" id="gbFieldToDept" required placeholder="เช่น Banquet (ต่อ 205)" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
           </div>
 
           <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-slate-700 mb-1">สถานที่นำไปใช้งาน</label>
-            <input type="text" id="gbFieldToLocation" list="locationSuggestions" placeholder="เช่น ห้องประชุม 2, ออกบูธนอกสถานที่, Work From Home" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">สถานที่ / โซนที่นำไปใช้งาน</label>
+            <input type="text" id="gbFieldToLocation" list="locationSuggestions" placeholder="เช่น ห้องประชุม / จัดเลี้ยง (Banquet), โถงล็อบบี้ (Lobby)" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
           </div>
 
           <div class="sm:col-span-2">
             <label class="block text-xs font-semibold text-slate-700 mb-1">เหตุผล / วัตถุประสงค์การยืม <span class="text-rose-500">*</span></label>
-            <textarea id="gbFieldNotes" required rows="2" placeholder="เช่น ใช้สำหรับนำเสนองานลูกค้าต่างจังหวัด ต้องการสายชาร์จและเมาส์ด้วย" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+            <textarea id="gbFieldNotes" required rows="2" placeholder="เช่น ใช้จัดงานสัมมนาห้อง Ballroom 1 ต้องการสายชาร์จและตัวชี้สไลด์" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
           </div>
         </div>
 
@@ -1705,6 +1757,39 @@ function createJsonResponse(obj) {
     const STORAGE_KEY_AUTH = 'it_asset_auth_user';
     const STORAGE_KEY_LOCAL_ADMIN = 'it_asset_local_admin';
 
+    // หมวดหมู่อุปกรณ์ไอทีสำหรับโรงแรมขนาดกลาง (12 หมวดหมู่)
+    const ASSET_CATEGORIES = [
+      { value: 'POS', label: 'POS / เครื่องคิดเงินหน้าร้าน', prefix: 'IT-POS-', icon: 'credit-card' },
+      { value: 'Network', label: 'Network / Wi-Fi AP & Switch', prefix: 'IT-NET-', icon: 'router' },
+      { value: 'IPPhone', label: 'IP Phone / โทรศัพท์ห้องพัก-ภายใน', prefix: 'IT-TEL-', icon: 'phone' },
+      { value: 'SmartTV', label: 'Smart TV / IPTV & ป้ายดิจิทัล', prefix: 'IT-TV-', icon: 'tv' },
+      { value: 'CCTV', label: 'CCTV / กล้องวงจรปิด & Keycard', prefix: 'IT-CAM-', icon: 'camera' },
+      { value: 'UPS', label: 'UPS / เครื่องสำรองไฟฟ้า', prefix: 'IT-UPS-', icon: 'battery-charging' },
+      { value: 'Laptop', label: 'Laptop / โน้ตบุ๊ก', prefix: 'IT-NB-', icon: 'laptop' },
+      { value: 'Desktop', label: 'Desktop / คอมพิวเตอร์ตั้งโต๊ะ', prefix: 'IT-PC-', icon: 'monitor' },
+      { value: 'Monitor', label: 'Monitor / จอภาพ', prefix: 'IT-MON-', icon: 'monitor-speaker' },
+      { value: 'Printer', label: 'Printer / เครื่องพิมพ์ & สแกนเนอร์', prefix: 'IT-PRN-', icon: 'printer' },
+      { value: 'Mobile', label: 'Mobile / Tablet / วิทยุสื่อสาร', prefix: 'IT-MOB-', icon: 'smartphone' },
+      { value: 'Peripheral', label: 'Peripheral / อุปกรณ์ต่อพ่วงอื่นๆ', prefix: 'IT-PER-', icon: 'cpu' }
+    ];
+
+    // โซน / สถานที่มาตรฐานของโรงแรมขนาดกลาง (13 โซน)
+    const HOTEL_LOCATIONS = [
+      'Front Office / เคาน์เตอร์ต้อนรับ',
+      'โถงล็อบบี้ (Lobby)',
+      'ห้องอาหารหลัก (All-Day Dining)',
+      'ห้องอาหาร / บาร์ & คาเฟ่ (F&B Outlet)',
+      'ห้องประชุม / จัดเลี้ยง (Banquet)',
+      'สปา / ฟิตเนส / สระว่ายน้ำ (Recreation)',
+      'Back Office / สำนักงานบริหาร',
+      'ฝ่ายบัญชีและการเงิน (Accounting)',
+      'ฝ่ายบุคคล / ธุรการ (HR & Admin)',
+      'ฝ่ายแม่บ้าน / ซักรีด (Housekeeping)',
+      'ฝ่ายช่าง / วิศวกรรม (Engineering)',
+      'คลังอุปกรณ์ IT / ห้อง Server',
+      'ชั้นห้องพัก (Guest Floors)'
+    ];
+
     // Global State
     let assets = [];
     let schedules = [];
@@ -1718,6 +1803,151 @@ function createJsonResponse(obj) {
     let deleteTarget = null;
     let selectedAssetIds = new Set();
     let isAutoGeneratedTag = false;
+    let assetCurrentPage = 1;
+    const ASSETS_PER_PAGE = 15;
+
+    // ==================== CATEGORY & LOCATION HELPERS ====================
+    function getCategoryLabel(catValue) {
+      const found = ASSET_CATEGORIES.find(c => c.value === catValue);
+      return found ? found.label : (catValue || '-');
+    }
+
+    function getCategoryIcon(category) {
+      const found = ASSET_CATEGORIES.find(c => c.value === category);
+      return found ? found.icon : 'hard-drive';
+    }
+
+    function getAllLocationsList() {
+      const locSet = new Set(HOTEL_LOCATIONS);
+      assets.forEach(a => {
+        if (a.location && a.location.trim()) locSet.add(a.location.trim());
+      });
+      return Array.from(locSet);
+    }
+
+    function populateCategoryDropdowns() {
+      const catOptions = ASSET_CATEGORIES.map(c =>
+        `<option value="${escapeHtml(c.value)}">${escapeHtml(c.label)}</option>`
+      ).join('');
+
+      const filterIds = ['categoryFilter', 'tkFilterCategory', 'gbFilterCategory', 'txFilterCategory', 'mtFilterCategory', 'schFilterCategory'];
+      filterIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          const prev = el.value;
+          el.innerHTML = '<option value="">ทุกหมวดหมู่อุปกรณ์</option>' + catOptions;
+          if (prev) el.value = prev;
+        }
+      });
+
+      const fieldCat = document.getElementById('fieldCategory');
+      if (fieldCat) {
+        const prev = fieldCat.value;
+        fieldCat.innerHTML = catOptions;
+        if (prev) fieldCat.value = prev;
+      }
+    }
+
+    function refreshLocationOptions() {
+      const allLocs = getAllLocationsList();
+
+      const datalist = document.getElementById('locationSuggestions');
+      if (datalist) {
+        datalist.innerHTML = allLocs.map(loc => `<option value="${escapeHtml(loc)}">`).join('');
+      }
+
+      const usedLocs = Array.from(new Set(assets.map(a => (a.location || '').trim()).filter(Boolean))).sort();
+      const locOptionsHtml = '<option value="">ทุกสถานที่ / โซน</option>' +
+        usedLocs.map(loc => `<option value="${escapeHtml(loc)}">${escapeHtml(loc)}</option>`).join('');
+
+      const locFilterIds = ['locationFilter', 'tkFilterLocation', 'gbFilterLocation', 'txFilterLocation', 'mtFilterLocation', 'schFilterLocation'];
+      locFilterIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          const prev = el.value;
+          el.innerHTML = locOptionsHtml;
+          if (usedLocs.includes(prev)) el.value = prev;
+        }
+      });
+    }
+
+    /**
+     * ตัวกรองช่วยเลือกอุปกรณ์ในแต่ละหน้าต่าง (ลดตัวเลือกให้สั้นและตรงจุด)
+     */
+    function filterModalAssetSelect(prefix, preserveValue = null) {
+      const locVal = (document.getElementById(`${prefix}FilterLocation`)?.value || '').trim();
+      const catVal = (document.getElementById(`${prefix}FilterCategory`)?.value || '').trim();
+      const countEl = document.getElementById(`${prefix}AssetMatchCount`);
+
+      const matching = assets.filter(a => {
+        const matchLoc = !locVal || (a.location || '').trim() === locVal;
+        const matchCat = !catVal || a.category === catVal;
+        return matchLoc && matchCat;
+      });
+
+      if (prefix === 'sch') {
+        const sel = document.getElementById('schFieldAssetTag');
+        if (!sel) return;
+        const currentVal = preserveValue !== null ? preserveValue : sel.value;
+        sel.innerHTML = '<option value="">-- ไม่ระบุ / ภาพรวมระบบ --</option>' +
+          matching.map(a => `<option value="${escapeHtml(a.assetTag)}">${escapeHtml(a.assetTag)} - ${escapeHtml(a.name)}${a.location ? ` [${escapeHtml(a.location)}]` : ''}</option>`).join('');
+        if (currentVal) sel.value = currentVal;
+        if (countEl) countEl.textContent = `พบ ${matching.length} รายการ`;
+        return;
+      }
+
+      if (prefix === 'gb') {
+        const sel = document.getElementById('gbFieldAssetId');
+        if (!sel) return;
+        const currentVal = preserveValue !== null ? preserveValue : sel.value;
+        const avail = matching.filter(a => a.status === 'พร้อมใช้งาน');
+        const unavail = matching.filter(a => a.status !== 'พร้อมใช้งาน');
+
+        let opts = '<option value="">-- กรุณาเลือกอุปกรณ์ที่พร้อมใช้งาน --</option>';
+        if (avail.length > 0) {
+          opts += `<optgroup label="พร้อมใช้งาน (${avail.length} รายการ)">` +
+            avail.map(a => `<option value="${escapeHtml(String(a.id))}">${escapeHtml(a.assetTag)} - ${escapeHtml(a.name)}${a.location ? ` [${escapeHtml(a.location)}]` : ''}</option>`).join('') +
+            '</optgroup>';
+        }
+        if (unavail.length > 0) {
+          opts += `<optgroup label="ไม่ว่าง / กำลังใช้งาน (${unavail.length} รายการ)">` +
+            unavail.map(a => `<option value="${escapeHtml(String(a.id))}" disabled>${escapeHtml(a.assetTag)} - ${escapeHtml(a.name)} (${escapeHtml(a.status)})</option>`).join('') +
+            '</optgroup>';
+        }
+        sel.innerHTML = opts;
+        if (currentVal) sel.value = String(currentVal);
+        if (countEl) countEl.textContent = `ว่าง ${avail.length} / ${matching.length} รายการ`;
+        const hint = document.getElementById('gbNoAvailableHint');
+        if (hint) hint.classList.toggle('hidden', avail.length > 0);
+        return;
+      }
+
+      const selectIdMap = { tk: 'tkFieldAssetId', tx: 'txFieldAssetId', mt: 'mtFieldAssetId' };
+      const sel = document.getElementById(selectIdMap[prefix]);
+      if (!sel) return;
+      const currentVal = preserveValue !== null ? preserveValue : sel.value;
+
+      sel.innerHTML = '<option value="">-- กรุณาเลือกอุปกรณ์จากทะเบียน --</option>' +
+        matching.map(a => {
+          const locText = a.location ? ` [${a.location}]` : '';
+          return `<option value="${escapeHtml(String(a.id))}">${escapeHtml(a.assetTag)} - ${escapeHtml(a.name)}${escapeHtml(locText)}</option>`;
+        }).join('');
+
+      if (currentVal) sel.value = String(currentVal);
+      if (countEl) countEl.textContent = `พบ ${matching.length} รายการ`;
+    }
+
+    function populateAssetDropdowns() {
+      populateCategoryDropdowns();
+      refreshLocationOptions();
+      ['tk', 'gb', 'tx', 'mt', 'sch'].forEach(prefix => {
+        const locEl = document.getElementById(`${prefix}FilterLocation`);
+        const catEl = document.getElementById(`${prefix}FilterCategory`);
+        if (locEl) locEl.value = '';
+        if (catEl) catEl.value = '';
+        filterModalAssetSelect(prefix);
+      });
+    }
 
     // ==================== AUTHENTICATION & ACCESS CONTROL ====================
     function getLocalAdminAccount() {
@@ -1725,7 +1955,7 @@ function createJsonResponse(obj) {
       if (saved) {
         try { return JSON.parse(saved); } catch (e) {}
       }
-      return { id: 'USR-1', username: 'admin', password: 'admin1234', displayName: 'ผู้ดูแลระบบ IT', role: 'Admin' };
+      return { id: 'USR-1', username: 'admin', password: 'admin1234', displayName: 'ผู้ดูแลระบบ IT โรงแรม', role: 'Admin' };
     }
 
     function initAuth() {
@@ -1874,7 +2104,9 @@ function createJsonResponse(obj) {
     function renderGuestTickets() {
       const q = (document.getElementById('guestTicketSearch')?.value || '').toLowerCase().trim();
       const filtered = tickets.filter(t => {
-        return !q || [t.assetTag, t.assetName, t.reporter, t.department, t.issue, t.status]
+        const asset = assets.find(a => String(a.id) === String(t.assetId));
+        const loc = asset ? asset.location : '';
+        return !q || [t.assetTag, t.assetName, loc, t.reporter, t.department, t.issue, t.status]
           .some(v => (v || '').toLowerCase().includes(q));
       });
 
@@ -1901,12 +2133,16 @@ function createJsonResponse(obj) {
         return '<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">รอตรวจสอบ</span>';
       };
 
-      listEl.innerHTML = filtered.map(t => `
+      listEl.innerHTML = filtered.map(t => {
+        const asset = assets.find(a => String(a.id) === String(t.assetId));
+        const locBadge = asset && asset.location ? `<span class="text-xs text-slate-600 bg-slate-100 px-2 py-0.5 rounded">${escapeHtml(asset.location)}</span>` : '';
+        return `
         <div class="p-4 sm:p-5 hover:bg-slate-50/70 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
               <span class="font-mono text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">${escapeHtml(t.assetTag)}</span>
               <span class="font-semibold text-sm text-slate-900">${escapeHtml(t.assetName)}</span>
+              ${locBadge}
               <span class="text-xs text-slate-400">• แจ้งเมื่อ ${formatDateDisplay(t.date)}</span>
             </div>
             <p class="text-sm text-slate-700">${escapeHtml(t.issue)}</p>
@@ -1920,7 +2156,7 @@ function createJsonResponse(obj) {
             ${getStatusBadge(t.status)}
           </div>
         </div>
-      `).join('');
+      `}).join('');
 
       lucide.createIcons();
     }
@@ -1940,10 +2176,10 @@ function createJsonResponse(obj) {
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
                   <span class="font-mono text-[11px] font-bold text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">${escapeHtml(a.assetTag)}</span>
-                  <span class="text-[11px] text-slate-500 truncate">${escapeHtml(a.category || '')}</span>
+                  <span class="text-[11px] text-slate-500 truncate">${escapeHtml(getCategoryLabel(a.category))}</span>
                 </div>
                 <p class="text-xs font-bold text-slate-900 truncate mt-1">${escapeHtml(a.name)}</p>
-                <p class="text-[11px] text-slate-500 truncate">${escapeHtml(a.location || 'คลังอุปกรณ์ IT')}</p>
+                <p class="text-[11px] text-slate-500 truncate">${escapeHtml(a.location || 'คลังอุปกรณ์ IT / ห้อง Server')}</p>
               </div>
               <button onclick="openGuestBorrowModal('${escapeHtml(String(a.id))}')" class="px-2.5 py-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition cursor-pointer shrink-0">
                 ขอยืม
@@ -2001,7 +2237,7 @@ function createJsonResponse(obj) {
             <div class="text-xs text-slate-600">
               ผู้ยืม: <span class="font-semibold text-slate-800">${escapeHtml(t.toUser)}</span>
               ${t.toDepartment ? ` (${escapeHtml(t.toDepartment)})` : ''}
-              ${t.toLocation ? ` • สถานที่: ${escapeHtml(t.toLocation)}` : ''}
+              ${t.toLocation ? ` • โซนใช้งาน: ${escapeHtml(t.toLocation)}` : ''}
             </div>
             <div class="text-xs text-slate-500">
               กำหนดส่งคืน: <span class="font-medium text-slate-700">${formatDateDisplay(t.dueDate)}</span>
@@ -2020,30 +2256,9 @@ function createJsonResponse(obj) {
 
     function openGuestBorrowModal(preselectAssetId = null) {
       document.getElementById('guestBorrowForm').reset();
-      refreshLocationOptions();
-
-      const selectEl = document.getElementById('gbFieldAssetId');
-      const availableAssets = assets.filter(a => a.status === 'พร้อมใช้งาน');
-      const unavailableAssets = assets.filter(a => a.status !== 'พร้อมใช้งาน');
-
-      let opts = '<option value="">-- กรุณาเลือกอุปกรณ์ที่พร้อมใช้งาน --</option>';
-      if (availableAssets.length > 0) {
-        opts += `<optgroup label="พร้อมใช้งาน (${availableAssets.length} รายการ)">` +
-          availableAssets.map(a => `<option value="${escapeHtml(String(a.id))}">${escapeHtml(a.assetTag)} - ${escapeHtml(a.name)}${a.location ? ` [${escapeHtml(a.location)}]` : ''}</option>`).join('') +
-          '</optgroup>';
-      }
-      if (unavailableAssets.length > 0) {
-        opts += `<optgroup label="ไม่ว่าง / กำลังใช้งาน (${unavailableAssets.length} รายการ)">` +
-          unavailableAssets.map(a => `<option value="${escapeHtml(String(a.id))}" disabled>${escapeHtml(a.assetTag)} - ${escapeHtml(a.name)} (${escapeHtml(a.status)})</option>`).join('') +
-          '</optgroup>';
-      }
-      selectEl.innerHTML = opts;
-
-      const noAvailHint = document.getElementById('gbNoAvailableHint');
-      if (noAvailHint) noAvailHint.classList.toggle('hidden', availableAssets.length > 0);
-
+      populateAssetDropdowns();
       if (preselectAssetId) {
-        selectEl.value = String(preselectAssetId);
+        filterModalAssetSelect('gb', preselectAssetId);
       }
 
       const today = new Date();
@@ -2084,7 +2299,7 @@ function createJsonResponse(obj) {
         assetId: String(asset.id),
         assetTag: asset.assetTag || '',
         assetName: asset.name || '',
-        fromUser: asset.location || 'คลังอุปกรณ์ IT',
+        fromUser: asset.location || 'คลังอุปกรณ์ IT / ห้อง Server',
         toUser: document.getElementById('gbFieldToUser').value.trim(),
         toDepartment: document.getElementById('gbFieldToDept').value.trim(),
         toLocation: document.getElementById('gbFieldToLocation').value.trim(),
@@ -2153,7 +2368,7 @@ function createJsonResponse(obj) {
             id: existing ? existing.id : 'USR-1',
             username: newUsername,
             password: newPassword,
-            displayName: (existing && existing.displayName) || 'ผู้ดูแลระบบ IT',
+            displayName: (existing && existing.displayName) || 'ผู้ดูแลระบบ IT โรงแรม',
             role: 'Admin',
             updatedAt: todayIso
           };
@@ -2209,23 +2424,17 @@ function createJsonResponse(obj) {
       textarea.select();
       try {
         document.execCommand('copy');
-        showToast('คัดลอกลิงก์สำหรับพนักงานแจ้งซ่อมแล้ว!', 'success');
+        showToast('คัดลอกลิงก์สำหรับพนักงานแจ้งซ่อม/ยืมอุปกรณ์แล้ว!', 'success');
       } catch (err) {
         showToast('ไม่สามารถคัดลอกลิงก์ได้', 'error');
       }
       document.body.removeChild(textarea);
     }
 
-    /**
-     * ดึง URL ของ Google Apps Script จาก LocalStorage หรือพารามิเตอร์ URL
-     */
     function getGasUrl() {
       return (localStorage.getItem(STORAGE_KEY_URL) || '').trim();
     }
 
-    /**
-     * อัปเดตสถานะการเชื่อมต่อบนแถบด้านบน
-     */
     function updateConnectionBadge(isConnected) {
       const badge = document.getElementById('connectionBadge');
       if (!badge) return;
@@ -2238,9 +2447,6 @@ function createJsonResponse(obj) {
       }
     }
 
-    /**
-     * สลับแท็บหน้าจอหลัก
-     */
     function switchTab(tab) {
       if (!requireAdmin()) return;
       activeTab = tab;
@@ -2273,9 +2479,6 @@ function createJsonResponse(obj) {
       renderAll();
     }
 
-    /**
-     * กดปุ่มเพิ่มข้อมูลหลักตามแท็บที่เปิดอยู่
-     */
     function handlePrimaryAdd() {
       if (activeTab === 'tickets') {
         openTicketModal(null, true);
@@ -2289,95 +2492,140 @@ function createJsonResponse(obj) {
     }
 
     /**
-     * ข้อมูลตัวอย่างเริ่มต้นสำหรับโหมดทดสอบ (Demo Mode)
+     * ข้อมูลตัวอย่างสำหรับโรงแรมขนาดกลาง (Demo Mode)
      */
     function getDefaultDemoData() {
       return {
         assets: [
           {
             id: 'AST-1001',
-            assetTag: 'IT-NB-001',
-            name: 'MacBook Pro 14" M3',
-            category: 'Laptop',
-            serialNumber: 'C02YM8A9MD6R',
+            assetTag: 'IT-POS-001',
+            name: 'Sunmi T2s Dual-Screen POS',
+            category: 'POS',
+            serialNumber: 'SM2025POS01',
             status: 'กำลังใช้งาน',
-            assignee: 'สมชาย ใจดี',
-            department: 'ฝ่ายพัฒนาระบบ',
-            location: 'อาคาร A ชั้น 3',
-            purchaseDate: '2025-02-15',
-            warrantyExpiry: '2028-02-15',
-            notes: 'RAM 18GB, SSD 512GB พร้อมกระเป๋า',
+            assignee: 'แคชเชียร์ห้องอาหารเช้า',
+            department: 'F&B Service',
+            location: 'ห้องอาหารหลัก (All-Day Dining)',
+            purchaseDate: '2025-01-20',
+            warrantyExpiry: '2028-01-20',
+            notes: 'เชื่อมต่อเครื่องพิมพ์ใบเสร็จครัวและลิ้นชักเก็บเงิน',
             updatedAt: '2026-11-20'
           },
           {
             id: 'AST-1002',
-            assetTag: 'IT-NB-002',
-            name: 'Dell Latitude 5440',
+            assetTag: 'IT-NET-001',
+            name: 'Ubiquiti UniFi U6-Pro Wi-Fi 6 AP',
+            category: 'Network',
+            serialNumber: 'U6P8829104',
+            status: 'กำลังใช้งาน',
+            assignee: 'ทีม IT โรงแรม',
+            department: 'IT & Systems',
+            location: 'โถงล็อบบี้ (Lobby)',
+            purchaseDate: '2025-03-10',
+            warrantyExpiry: '2027-03-10',
+            notes: 'IP: 10.10.20.11 รองรับแขกเช็กอินโซน Lobby',
+            updatedAt: '2026-11-22'
+          },
+          {
+            id: 'AST-1003',
+            assetTag: 'IT-TEL-001',
+            name: 'Grandstream GRP2614 IP Phone',
+            category: 'IPPhone',
+            serialNumber: 'GS26149921',
+            status: 'กำลังใช้งาน',
+            assignee: 'Front Desk Station 1',
+            department: 'Front Office',
+            location: 'Front Office / เคาน์เตอร์ต้อนรับ',
+            purchaseDate: '2024-06-15',
+            warrantyExpiry: '2027-06-15',
+            notes: 'เบอร์ภายใน 101 / Operator หลัก',
+            updatedAt: '2026-11-24'
+          },
+          {
+            id: 'AST-1004',
+            assetTag: 'IT-TV-001',
+            name: 'LG 55" Commercial Hospitality Smart TV',
+            category: 'SmartTV',
+            serialNumber: 'LG55HT88412',
+            status: 'กำลังใช้งาน',
+            assignee: 'ห้องพัก Deluxe 301',
+            department: 'Housekeeping',
+            location: 'ชั้นห้องพัก (Guest Floors)',
+            purchaseDate: '2024-09-01',
+            warrantyExpiry: '2027-09-01',
+            notes: 'ระบบ IPTV โรงแรมพร้อมหน้าจอต้อนรับแขก',
+            updatedAt: '2026-11-25'
+          },
+          {
+            id: 'AST-1005',
+            assetTag: 'IT-UPS-001',
+            name: 'APC Smart-UPS 3000VA Rackmount',
+            category: 'UPS',
+            serialNumber: 'AS2319284712',
+            status: 'กำลังใช้งาน',
+            assignee: 'ทีม Infrastructure',
+            department: 'IT & Systems',
+            location: 'คลังอุปกรณ์ IT / ห้อง Server',
+            purchaseDate: '2024-01-10',
+            warrantyExpiry: '2027-01-10',
+            notes: 'สำรองไฟตู้ Rack เซิร์ฟเวอร์ระบบ PMS และ Core Switch',
+            updatedAt: '2026-11-25'
+          },
+          {
+            id: 'AST-1006',
+            assetTag: 'IT-NB-001',
+            name: 'Dell Latitude 5440 (เครื่องสำรองจัดเลี้ยง)',
             category: 'Laptop',
             serialNumber: '8H92KL3',
             status: 'พร้อมใช้งาน',
             assignee: '',
             department: 'คลัง IT',
-            location: 'คลังอุปกรณ์ IT',
+            location: 'คลังอุปกรณ์ IT / ห้อง Server',
             purchaseDate: '2025-05-10',
             warrantyExpiry: '2028-05-10',
-            notes: 'Core i7, RAM 16GB, SSD 512GB',
-            updatedAt: '2026-11-22'
+            notes: 'Core i7, RAM 16GB สำหรับให้แผนกต่างๆ ยืมจัดงานสัมมนา',
+            updatedAt: '2026-11-26'
           },
           {
-            id: 'AST-1003',
-            assetTag: 'IT-PER-001',
-            name: 'APC Smart-UPS 1500VA',
-            category: 'Peripheral',
-            serialNumber: 'AS2319284712',
-            status: 'กำลังใช้งาน',
-            assignee: 'ทีม Infrastructure',
-            department: 'ฝ่ายไอที',
-            location: 'ห้อง Server',
-            purchaseDate: '2024-01-10',
-            warrantyExpiry: '2027-01-10',
-            notes: 'สำรองไฟตู้ Rack หลัก',
-            updatedAt: '2026-11-25'
-          },
-          {
-            id: 'AST-1004',
+            id: 'AST-1007',
             assetTag: 'IT-PRN-001',
-            name: 'HP LaserJet Pro M404dn',
+            name: 'Epson TM-T82X Thermal Receipt Printer',
             category: 'Printer',
-            serialNumber: 'VNC3K91824',
+            serialNumber: 'EP8821904',
             status: 'ส่งซ่อม',
-            assignee: 'สมหญิง รักงาน',
-            department: 'ฝ่ายบัญชี',
-            location: 'อาคาร A ชั้น 1',
+            assignee: 'เคาน์เตอร์เช็กเอาต์ 2',
+            department: 'Front Office',
+            location: 'Front Office / เคาน์เตอร์ต้อนรับ',
             purchaseDate: '2023-08-01',
             warrantyExpiry: '2026-08-01',
-            notes: 'ชุดดึงกระดาษติดบ่อย รอเปลี่ยนลูกยาง',
+            notes: 'ใบมีดตัดกระดาษค้าง รอเปลี่ยนชุดคัตเตอร์',
             updatedAt: '2026-11-28'
           }
         ],
         schedules: [
           {
             id: 'SCH-2001',
-            title: 'เปลี่ยนแบตเตอรี่ APC Smart-UPS 1500VA',
+            title: 'เปลี่ยนแบตเตอรี่ APC Smart-UPS 3000VA ห้อง Server',
             type: 'เปลี่ยนแบต UPS',
-            assetTag: 'IT-PER-001',
+            assetTag: 'IT-UPS-001',
             dueDate: '2026-12-15',
             status: 'รอดำเนินการ',
             assignee: 'กิตติพงศ์ (IT)',
-            cost: 4500,
-            notes: 'ใช้แบตเตอรี่ 12V 9Ah จำนวน 2 ก้อน',
+            cost: 8500,
+            notes: 'ใช้แบตเตอรี่ 12V 9Ah จำนวน 4 ก้อน',
             updatedAt: '2026-11-25'
           },
           {
             id: 'SCH-2002',
-            title: 'ต่ออายุ License Microsoft 365 Business (25 Users)',
+            title: 'ต่ออายุสัญญาบำรุงรักษาระบบ PMS & POS โรงแรมประจำปี',
             type: 'ต่ออายุสัญญา/License',
-            assetTag: '',
+            assetTag: 'IT-POS-001',
             dueDate: '2026-12-28',
             status: 'กำลังดำเนินการ',
-            assignee: 'บริษัท CloudTech จำกัด',
-            cost: 85000,
-            notes: 'ขอใบเสนอราคาเรียบร้อย รออนุมัติจัดซื้อ',
+            assignee: 'บริษัท HospitalityTech จำกัด',
+            cost: 65000,
+            notes: 'ขอใบเสนอราคาเรียบร้อย รอฝ่ายบัญชีอนุมัติ',
             updatedAt: '2026-11-28'
           }
         ],
@@ -2386,17 +2634,17 @@ function createJsonResponse(obj) {
             id: 'TX-3001',
             type: 'ยืมอุปกรณ์',
             date: '2026-11-25',
-            assetId: 'AST-1002',
-            assetTag: 'IT-NB-002',
-            assetName: 'Dell Latitude 5440',
-            fromUser: 'คลังอุปกรณ์ IT',
-            toUser: 'วิชัย ฝ่ายขาย',
-            toDepartment: 'ฝ่ายขายและการตลาด',
-            toLocation: 'ออกบูธศูนย์ประชุม',
-            dueDate: '2026-12-05',
+            assetId: 'AST-1006',
+            assetTag: 'IT-NB-001',
+            assetName: 'Dell Latitude 5440 (เครื่องสำรองจัดเลี้ยง)',
+            fromUser: 'คลังอุปกรณ์ IT / ห้อง Server',
+            toUser: 'วิชัย ฝ่ายจัดเลี้ยง',
+            toDepartment: 'Banquet & Events',
+            toLocation: 'ห้องประชุม / จัดเลี้ยง (Banquet)',
+            dueDate: '2026-12-12',
             returnDate: '',
             status: 'กำลังยืม',
-            notes: 'ยืมใช้งานนำเสนองานลูกค้า พร้อมสายชาร์จและเมาส์ไร้สาย',
+            notes: 'ยืมใช้ควบคุมสไลด์และเสียงงานสัมมนาห้อง Grand Ballroom',
             updatedAt: '2026-11-25'
           }
         ],
@@ -2404,16 +2652,16 @@ function createJsonResponse(obj) {
           {
             id: 'TK-4001',
             date: '2026-11-28',
-            assetId: 'AST-1004',
+            assetId: 'AST-1007',
             assetTag: 'IT-PRN-001',
-            assetName: 'HP LaserJet Pro M404dn',
-            reporter: 'สมหญิง รักงาน',
-            department: 'ฝ่ายบัญชี (ต่อ 104)',
+            assetName: 'Epson TM-T82X Thermal Receipt Printer',
+            reporter: 'สมหญิง (Front Office)',
+            department: 'Front Office (ต่อ 102)',
             priority: 'ด่วนมาก',
-            issue: 'พิมพ์เอกสารแล้วกระดาษติดถาด 2 ตลอดเวลา ไม่สามารถพิมพ์ใบแจ้งหนี้ได้',
+            issue: 'เครื่องพิมพ์ใบเสร็จไม่ตัดกระดาษอัตโนมัติ ทำให้พิมพ์ Folio ให้แขกตอนเช็กเอาต์ล่าช้า',
             status: 'กำลังแก้ไข',
             technician: 'กิตติพงศ์ (IT Support)',
-            resolution: 'ตรวจสอบเบื้องต้นพบลูกยางดึงกระดาษเสื่อมสภาพ กำลังเบิกอะไหล่เปลี่ยน',
+            resolution: 'นำเครื่องสำรองมาสลับให้หน้าฟรอนต์ใช้งานชั่วคราว และกำลังเปลี่ยนชุดใบมีด',
             resolvedDate: '',
             cost: 1200,
             updatedAt: '2026-11-28'
@@ -2423,25 +2671,22 @@ function createJsonResponse(obj) {
           {
             id: 'MT-5001',
             date: '2026-06-15',
-            assetId: 'AST-1003',
-            assetTag: 'IT-PER-001',
-            assetName: 'APC Smart-UPS 1500VA',
+            assetId: 'AST-1005',
+            assetTag: 'IT-UPS-001',
+            assetName: 'APC Smart-UPS 3000VA Rackmount',
             type: 'บำรุงรักษาตามรอบ (PM)',
-            summary: 'ตรวจเช็กแรงดันแบตเตอรี่และทำความสะอาดพัดลมระบายความร้อน',
+            summary: 'ตรวจเช็กแรงดันแบตเตอรี่และทำความสะอาดฝุ่นตู้ Rack ห้อง Server',
             parts: '-',
             technician: 'ทีม IT Infrastructure',
             cost: 0,
             nextDueDate: '2026-12-15',
-            notes: 'สถานะแบตเตอรี่อยู่ที่ 75% แนะนำเปลี่ยนช่วงปลายปี',
+            notes: 'สถานะแบตเตอรี่อยู่ที่ 75% แนะนำเปลี่ยนชุดแบตช่วงปลายปี',
             updatedAt: '2026-06-15'
           }
         ]
       };
     }
 
-    /**
-     * โหลดข้อมูลทั้งหมดจาก Google Sheets หรือ LocalStorage
-     */
     async function loadData() {
       const url = getGasUrl();
       const loading = document.getElementById('loadingBanner');
@@ -2498,10 +2743,9 @@ function createJsonResponse(obj) {
       renderAll();
     }
 
-    /**
-     * อัปเดตการแสดงผลทุกส่วนและตัวเลขแจ้งเตือนบนแท็บ
-     */
     function renderAll() {
+      populateCategoryDropdowns();
+      refreshLocationOptions();
       updateNavBadges();
       renderGuestPortal();
       renderAssets();
@@ -2547,9 +2791,6 @@ function createJsonResponse(obj) {
       }
     }
 
-    /**
-     * ตัวช่วยจัดการวันที่ (แปลงเป็น YYYY-MM-DD สำหรับ input และ DD/MM/YYYY สำหรับแสดงผล)
-     */
     function toInputDate(val) {
       if (!val) return '';
       const str = String(val).trim();
@@ -2582,19 +2823,6 @@ function createJsonResponse(obj) {
         .replace(/'/g, '&#39;');
     }
 
-    function getCategoryIcon(category) {
-      const map = {
-        Laptop: 'laptop',
-        Desktop: 'monitor',
-        Monitor: 'tv',
-        Printer: 'printer',
-        Network: 'router',
-        Mobile: 'smartphone',
-        Peripheral: 'cpu'
-      };
-      return map[category] || 'hard-drive';
-    }
-
     function getAssetStatusBadge(status) {
       const styles = {
         'กำลังใช้งาน': 'bg-blue-50 text-blue-700 border-blue-200',
@@ -2623,54 +2851,17 @@ function createJsonResponse(obj) {
       return `<span class="text-slate-700">${display}</span>`;
     }
 
-    /**
-     * อัปเดตตัวเลือกสถานที่ในตัวกรองและ Datalist
-     */
-    function refreshLocationOptions() {
-      const defaultLocs = ['คลังอุปกรณ์ IT', 'ห้อง Server', 'อาคาร A ชั้น 1', 'อาคาร A ชั้น 2', 'อาคาร A ชั้น 3'];
-      const locSet = new Set(defaultLocs);
-      assets.forEach(a => {
-        if (a.location && a.location.trim()) locSet.add(a.location.trim());
-      });
-
-      const datalist = document.getElementById('locationSuggestions');
-      if (datalist) {
-        datalist.innerHTML = Array.from(locSet).map(loc => `<option value="${escapeHtml(loc)}">`).join('');
-      }
-
-      const locFilter = document.getElementById('locationFilter');
-      if (locFilter) {
-        const currentVal = locFilter.value;
-        const usedLocs = Array.from(new Set(assets.map(a => (a.location || '').trim()).filter(Boolean))).sort();
-        locFilter.innerHTML = '<option value="">ทุกสถานที่</option>' + usedLocs.map(loc => `<option value="${escapeHtml(loc)}">${escapeHtml(loc)}</option>`).join('');
-        if (usedLocs.includes(currentVal)) locFilter.value = currentVal;
-      }
+    // ==================== ASSETS (CRUD, PAGINATION & BULK ACTIONS) MODULE ====================
+    function onAssetFilterChange() {
+      assetCurrentPage = 1;
+      renderAssets();
     }
 
-    /**
-     * เติมรายการอุปกรณ์ใน Dropdown ของหน้าต่างต่างๆ
-     */
-    function populateAssetDropdowns() {
-      const optionsHtml = assets.map(a => {
-        const locText = a.location ? ` [${a.location}]` : '';
-        return `<option value="${escapeHtml(String(a.id))}" data-tag="${escapeHtml(a.assetTag)}" data-name="${escapeHtml(a.name)}">${escapeHtml(a.assetTag)} - ${escapeHtml(a.name)}${escapeHtml(locText)}</option>`;
-      }).join('');
-
-      const schSelect = document.getElementById('schFieldAssetTag');
-      if (schSelect) {
-        schSelect.innerHTML = '<option value="">-- ไม่ระบุ / ภาพรวมระบบ --</option>' +
-          assets.map(a => `<option value="${escapeHtml(a.assetTag)}">${escapeHtml(a.assetTag)} - ${escapeHtml(a.name)}</option>`).join('');
-      }
-
-      ['txFieldAssetId', 'tkFieldAssetId', 'mtFieldAssetId'].forEach(elId => {
-        const el = document.getElementById(elId);
-        if (el) {
-          el.innerHTML = '<option value="">-- กรุณาเลือกอุปกรณ์จากทะเบียน --</option>' + optionsHtml;
-        }
-      });
+    function changeAssetPage(delta) {
+      assetCurrentPage = Math.max(1, assetCurrentPage + delta);
+      renderAssets();
     }
 
-    // ==================== ASSETS (CRUD & BULK ACTIONS) MODULE ====================
     function getFilteredAssets() {
       const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
       const catF = document.getElementById('categoryFilter').value;
@@ -2678,7 +2869,7 @@ function createJsonResponse(obj) {
       const statusF = document.getElementById('statusFilter').value;
 
       return assets.filter(a => {
-        const matchQ = !q || [a.assetTag, a.name, a.serialNumber, a.assignee, a.department, a.location, a.notes]
+        const matchQ = !q || [a.assetTag, a.name, getCategoryLabel(a.category), a.serialNumber, a.assignee, a.department, a.location, a.notes]
           .some(v => (v || '').toLowerCase().includes(q));
         const matchCat = !catF || a.category === catF;
         const matchLoc = !locF || (a.location || '').trim() === locF;
@@ -2688,29 +2879,32 @@ function createJsonResponse(obj) {
     }
 
     function renderAssets() {
-      refreshLocationOptions();
-
-      // อัปเดตตัวเลข KPI สรุปภาพรวม
       document.getElementById('statTotal').textContent = assets.length;
       document.getElementById('statInUse').textContent = assets.filter(a => a.status === 'กำลังใช้งาน').length;
       document.getElementById('statAvailable').textContent = assets.filter(a => a.status === 'พร้อมใช้งาน').length;
       document.getElementById('statRepair').textContent = assets.filter(a => a.status === 'ส่งซ่อม' || a.status === 'ชำรุด/ปลดระวาง').length;
 
       const filtered = getFilteredAssets();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / ASSETS_PER_PAGE));
+      if (assetCurrentPage > totalPages) assetCurrentPage = totalPages;
+      const startIdx = (assetCurrentPage - 1) * ASSETS_PER_PAGE;
+      const pageItems = filtered.slice(startIdx, startIdx + ASSETS_PER_PAGE);
 
-      if (activeTab === 'assets') {
-        document.getElementById('recordCountFooter').textContent = `แสดง ${filtered.length} จากทั้งหมด ${assets.length} อุปกรณ์`;
+      if (activeTab === 'assets' && currentUser) {
+        document.getElementById('recordCountFooter').textContent = `แสดง ${pageItems.length} จากที่กรอง ${filtered.length} รายการ (ทั้งหมด ${assets.length} อุปกรณ์)`;
       }
 
       const tbody = document.getElementById('assetTableBody');
       const cardList = document.getElementById('assetCardList');
       const empty = document.getElementById('emptyState');
+      const pageBar = document.getElementById('assetPaginationBar');
 
       updateBulkAssetUI();
 
       if (filtered.length === 0) {
         tbody.innerHTML = '';
         cardList.innerHTML = '';
+        if (pageBar) pageBar.classList.add('hidden');
         empty.classList.remove('hidden');
         const selectAllEl = document.getElementById('selectAllAssets');
         if (selectAllEl) selectAllEl.checked = false;
@@ -2719,12 +2913,18 @@ function createJsonResponse(obj) {
       }
       empty.classList.add('hidden');
 
-      const allVisibleSelected = filtered.every(a => selectedAssetIds.has(String(a.id)));
+      if (pageBar) {
+        pageBar.classList.toggle('hidden', filtered.length <= ASSETS_PER_PAGE);
+        document.getElementById('assetPageInfo').textContent = `หน้า ${assetCurrentPage} จาก ${totalPages} (ทั้งหมด ${filtered.length} รายการ)`;
+        document.getElementById('assetPrevPageBtn').disabled = assetCurrentPage <= 1;
+        document.getElementById('assetNextPageBtn').disabled = assetCurrentPage >= totalPages;
+      }
+
+      const allVisibleSelected = pageItems.every(a => selectedAssetIds.has(String(a.id)));
       const selectAllEl = document.getElementById('selectAllAssets');
       if (selectAllEl) selectAllEl.checked = allVisibleSelected;
 
-      // แสดงผลตารางบนหน้าจอ Desktop
-      tbody.innerHTML = filtered.map(a => {
+      tbody.innerHTML = pageItems.map(a => {
         const idStr = String(a.id);
         const isChecked = selectedAssetIds.has(idStr);
         return `
@@ -2745,7 +2945,7 @@ function createJsonResponse(obj) {
           <td class="py-3.5 px-4 whitespace-nowrap">
             <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg">
               <i data-lucide="${getCategoryIcon(a.category)}" class="w-3.5 h-3.5 text-slate-500"></i>
-              ${escapeHtml(a.category || '-')}
+              ${escapeHtml(getCategoryLabel(a.category))}
             </span>
           </td>
           <td class="py-3.5 px-4">
@@ -2776,8 +2976,7 @@ function createJsonResponse(obj) {
         </tr>
       `}).join('');
 
-      // แสดงผลการ์ดบนหน้าจอ Mobile
-      cardList.innerHTML = filtered.map(a => {
+      cardList.innerHTML = pageItems.map(a => {
         const idStr = String(a.id);
         const isChecked = selectedAssetIds.has(idStr);
         return `
@@ -2788,7 +2987,7 @@ function createJsonResponse(obj) {
               <div>
                 <div class="flex flex-wrap items-center gap-1.5">
                   <span class="font-mono text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">${escapeHtml(a.assetTag)}</span>
-                  <span class="text-xs text-slate-500 bg-slate-100 px-2 py-0.5 rounded">${escapeHtml(a.category || '-')}</span>
+                  <span class="text-xs text-slate-500 bg-slate-100 px-2 py-0.5 rounded">${escapeHtml(getCategoryLabel(a.category))}</span>
                 </div>
                 <h3 class="font-bold text-slate-900 mt-1">${escapeHtml(a.name)}</h3>
               </div>
@@ -2817,7 +3016,9 @@ function createJsonResponse(obj) {
 
     function toggleSelectAllAssets(checked) {
       const filtered = getFilteredAssets();
-      filtered.forEach(a => {
+      const startIdx = (assetCurrentPage - 1) * ASSETS_PER_PAGE;
+      const pageItems = filtered.slice(startIdx, startIdx + ASSETS_PER_PAGE);
+      pageItems.forEach(a => {
         if (checked) selectedAssetIds.add(String(a.id));
         else selectedAssetIds.delete(String(a.id));
       });
@@ -2848,17 +3049,9 @@ function createJsonResponse(obj) {
     }
 
     function generateAutoAssetTag() {
-      const cat = document.getElementById('fieldCategory').value || 'Laptop';
-      const prefixMap = {
-        Laptop: 'IT-NB-',
-        Desktop: 'IT-PC-',
-        Monitor: 'IT-MON-',
-        Printer: 'IT-PRN-',
-        Network: 'IT-NET-',
-        Mobile: 'IT-MOB-',
-        Peripheral: 'IT-PER-'
-      };
-      const prefix = prefixMap[cat] || 'IT-AST-';
+      const cat = document.getElementById('fieldCategory').value || 'POS';
+      const found = ASSET_CATEGORIES.find(c => c.value === cat);
+      const prefix = found ? found.prefix : 'IT-AST-';
       let maxNum = 0;
       assets.forEach(a => {
         const tag = String(a.assetTag || '').toUpperCase();
@@ -2883,6 +3076,7 @@ function createJsonResponse(obj) {
     function openAssetModal(id = null) {
       if (!requireAdmin()) return;
       document.getElementById('assetForm').reset();
+      populateCategoryDropdowns();
       refreshLocationOptions();
       isAutoGeneratedTag = false;
 
@@ -2892,7 +3086,7 @@ function createJsonResponse(obj) {
         document.getElementById('modalTitle').textContent = 'แก้ไขข้อมูลอุปกรณ์ไอที';
         document.getElementById('fieldId').value = item.id;
         document.getElementById('fieldTag').value = item.assetTag || '';
-        document.getElementById('fieldCategory').value = item.category || 'Laptop';
+        document.getElementById('fieldCategory').value = item.category || 'POS';
         document.getElementById('fieldName').value = item.name || '';
         document.getElementById('fieldSerial').value = item.serialNumber || '';
         document.getElementById('fieldStatus').value = item.status || 'พร้อมใช้งาน';
@@ -2921,7 +3115,7 @@ function createJsonResponse(obj) {
       if (!item) return;
       openAssetModal();
       document.getElementById('modalTitle').textContent = 'คัดลอกอุปกรณ์เป็นรายการใหม่';
-      document.getElementById('fieldCategory').value = item.category || 'Laptop';
+      document.getElementById('fieldCategory').value = item.category || 'POS';
       generateAutoAssetTag();
       document.getElementById('fieldName').value = item.name || '';
       document.getElementById('fieldSerial').value = '';
@@ -2941,7 +3135,6 @@ function createJsonResponse(obj) {
       const isEdit = Boolean(existingId);
       const assetTag = document.getElementById('fieldTag').value.trim();
 
-      // ตรวจสอบรหัสทรัพย์สินซ้ำ
       const duplicateTag = assets.find(a =>
         String(a.assetTag || '').trim().toLowerCase() === assetTag.toLowerCase() &&
         String(a.id) !== String(existingId)
@@ -3040,7 +3233,7 @@ function createJsonResponse(obj) {
         return matchQ && matchT && matchS;
       });
 
-      if (activeTab === 'schedules') {
+      if (activeTab === 'schedules' && currentUser) {
         document.getElementById('recordCountFooter').textContent = `แสดง ${filtered.length} จากทั้งหมด ${schedules.length} แผนงาน`;
       }
 
@@ -3134,7 +3327,7 @@ function createJsonResponse(obj) {
         document.getElementById('schFieldTitle').value = item.title || '';
         document.getElementById('schFieldType').value = item.type || 'เปลี่ยนแบต UPS';
         document.getElementById('schFieldDueDate').value = toInputDate(item.dueDate);
-        document.getElementById('schFieldAssetTag').value = item.assetTag || '';
+        filterModalAssetSelect('sch', item.assetTag || '');
         document.getElementById('schFieldStatus').value = item.status || 'รอดำเนินการ';
         document.getElementById('schFieldAssignee').value = item.assignee || '';
         document.getElementById('schFieldCost').value = item.cost || '';
@@ -3264,7 +3457,7 @@ function createJsonResponse(obj) {
         return matchQ && matchT && matchS;
       });
 
-      if (activeTab === 'transactions') {
+      if (activeTab === 'transactions' && currentUser) {
         document.getElementById('recordCountFooter').textContent = `แสดง ${filtered.length} จากทั้งหมด ${transactions.length} รายการ`;
       }
 
@@ -3380,7 +3573,7 @@ function createJsonResponse(obj) {
       const assetId = document.getElementById('txFieldAssetId').value;
       const asset = assets.find(a => String(a.id) === String(assetId));
       if (asset && !document.getElementById('txFieldFromUser').value) {
-        document.getElementById('txFieldFromUser').value = asset.assignee || asset.location || 'คลังอุปกรณ์ IT';
+        document.getElementById('txFieldFromUser').value = asset.assignee || asset.location || 'คลังอุปกรณ์ IT / ห้อง Server';
       }
     }
 
@@ -3388,7 +3581,6 @@ function createJsonResponse(obj) {
       if (!requireAdmin()) return;
       document.getElementById('txForm').reset();
       populateAssetDropdowns();
-      refreshLocationOptions();
       if (id) {
         const item = transactions.find(t => String(t.id) === String(id));
         if (!item) return;
@@ -3396,7 +3588,7 @@ function createJsonResponse(obj) {
         document.getElementById('txFieldId').value = item.id;
         document.getElementById('txFieldType').value = item.type || 'ยืมอุปกรณ์';
         document.getElementById('txFieldDate').value = toInputDate(item.date);
-        document.getElementById('txFieldAssetId').value = item.assetId || '';
+        filterModalAssetSelect('tx', item.assetId || '');
         document.getElementById('txFieldFromUser').value = item.fromUser || '';
         document.getElementById('txFieldToUser').value = item.toUser || '';
         document.getElementById('txFieldToDept').value = item.toDepartment || '';
@@ -3488,7 +3680,7 @@ function createJsonResponse(obj) {
           const aIdx = assets.findIndex(a => String(a.id) === String(assetId));
           if (aIdx !== -1) {
             if (itemData.status === 'คืนแล้ว') {
-              assets[aIdx] = { ...assets[aIdx], assignee: '', status: 'พร้อมใช้งาน', location: 'คลังอุปกรณ์ IT', updatedAt: itemData.updatedAt };
+              assets[aIdx] = { ...assets[aIdx], assignee: '', status: 'พร้อมใช้งาน', location: 'คลังอุปกรณ์ IT / ห้อง Server', updatedAt: itemData.updatedAt };
             } else {
               assets[aIdx] = {
                 ...assets[aIdx],
@@ -3537,7 +3729,7 @@ function createJsonResponse(obj) {
 
         const aIdx = assets.findIndex(a => String(a.id) === String(updated.assetId));
         if (aIdx !== -1) {
-          assets[aIdx] = { ...assets[aIdx], assignee: '', status: 'พร้อมใช้งาน', location: 'คลังอุปกรณ์ IT', updatedAt: todayIso };
+          assets[aIdx] = { ...assets[aIdx], assignee: '', status: 'พร้อมใช้งาน', location: 'คลังอุปกรณ์ IT / ห้อง Server', updatedAt: todayIso };
           await syncAssetUpdate(assets[aIdx]);
         }
 
@@ -3635,7 +3827,7 @@ function createJsonResponse(obj) {
         return matchQ && matchP && matchS;
       });
 
-      if (activeTab === 'tickets') {
+      if (activeTab === 'tickets' && currentUser) {
         document.getElementById('recordCountFooter').textContent = `แสดง ${filtered.length} จากทั้งหมด ${tickets.length} รายการแจ้งซ่อม`;
       }
 
@@ -3735,7 +3927,7 @@ function createJsonResponse(obj) {
         document.getElementById('tkFieldId').value = item.id;
         document.getElementById('tkFieldDate').value = toInputDate(item.date);
         document.getElementById('tkFieldPriority').value = item.priority || 'ปกติ';
-        document.getElementById('tkFieldAssetId').value = item.assetId || '';
+        filterModalAssetSelect('tk', item.assetId || '');
         document.getElementById('tkFieldReporter').value = item.reporter || '';
         document.getElementById('tkFieldDept').value = item.department || '';
         document.getElementById('tkFieldIssue').value = item.issue || '';
@@ -3855,7 +4047,7 @@ function createJsonResponse(obj) {
         return matchQ && matchT;
       });
 
-      if (activeTab === 'maintenance') {
+      if (activeTab === 'maintenance' && currentUser) {
         document.getElementById('recordCountFooter').textContent = `แสดง ${filtered.length} จากทั้งหมด ${maintenanceLogs.length} ประวัติบำรุงรักษา`;
       }
 
@@ -3937,7 +4129,7 @@ function createJsonResponse(obj) {
         document.getElementById('mtFieldId').value = item.id;
         document.getElementById('mtFieldDate').value = toInputDate(item.date);
         document.getElementById('mtFieldType').value = item.type || 'เปลี่ยนแบตเตอรี่';
-        document.getElementById('mtFieldAssetId').value = item.assetId || '';
+        filterModalAssetSelect('mt', item.assetId || '');
         document.getElementById('mtFieldSummary').value = item.summary || '';
         document.getElementById('mtFieldTech').value = item.technician || '';
         document.getElementById('mtFieldCost').value = item.cost || '';
@@ -4017,9 +4209,7 @@ function createJsonResponse(obj) {
       }
     }
 
-    /**
-     * เปิด Modal ยืนยันการลบ (รองรับทั้งแบบเดี่ยวและลบอุปกรณ์หลายรายการพร้อมกัน)
-     */
+    // ==================== DELETE & CSV & TOAST ====================
     function openBulkDeleteAssetsModal() {
       if (!requireAdmin()) return;
       if (selectedAssetIds.size === 0) return;
@@ -4062,9 +4252,6 @@ function createJsonResponse(obj) {
       document.getElementById('deleteModal').classList.add('hidden');
     }
 
-    /**
-     * ดำเนินการลบข้อมูล
-     */
     async function confirmDelete() {
       if (!deleteTarget) return;
       const { entity, id, ids } = deleteTarget;
@@ -4143,9 +4330,6 @@ function createJsonResponse(obj) {
       }
     }
 
-    /**
-     * จัดการ Modal ตั้งค่า Google Sheets
-     */
     function openSetupModal() {
       if (!requireAdmin()) return;
       const gasUrl = getGasUrl();
@@ -4186,9 +4370,6 @@ function createJsonResponse(obj) {
       showToast('สลับกลับมาใช้งานโหมดทดสอบ (Local) แล้ว', 'info');
     }
 
-    /**
-     * คัดลอกโค้ด Google Apps Script ด้วย execCommand เพื่อรองรับทุกสภาพแวดล้อม (รวมถึง iFrame)
-     */
     function copyGasCode() {
       const codeText = document.getElementById('gasCodeBlock').innerText;
       const textarea = document.createElement('textarea');
@@ -4206,22 +4387,21 @@ function createJsonResponse(obj) {
       document.body.removeChild(textarea);
     }
 
-    /**
-     * ส่งออกข้อมูลเป็นไฟล์ CSV (รองรับภาษาไทยใน Excel ด้วย UTF-8 BOM)
-     */
     function exportToCSV() {
       if (assets.length === 0) {
         showToast('ไม่มีข้อมูลสำหรับส่งออก', 'info');
         return;
       }
 
-      const headers = ['รหัสทรัพย์สิน', 'ชื่ออุปกรณ์/รุ่น', 'ประเภท', 'Serial Number', 'สถานะ', 'ผู้รับผิดชอบ', 'แผนก', 'สถานที่', 'วันที่จัดซื้อ', 'วันหมดประกัน', 'หมายเหตุ'];
+      const headers = ['รหัสทรัพย์สิน', 'ชื่ออุปกรณ์/รุ่น', 'หมวดหมู่', 'Serial Number', 'สถานะ', 'ผู้รับผิดชอบ', 'แผนก', 'สถานที่/โซน', 'วันที่จัดซื้อ', 'วันหมดประกัน', 'หมายเหตุ'];
       const keys = ['assetTag', 'name', 'category', 'serialNumber', 'status', 'assignee', 'department', 'location', 'purchaseDate', 'warrantyExpiry', 'notes'];
 
       const csvRows = [
         headers.join(','),
         ...assets.map(item => keys.map(k => {
-          const val = (k === 'purchaseDate' || k === 'warrantyExpiry') && item[k] ? formatDateDisplay(item[k]) : (item[k] || '');
+          let val = item[k] || '';
+          if (k === 'category') val = getCategoryLabel(val);
+          else if ((k === 'purchaseDate' || k === 'warrantyExpiry') && val) val = formatDateDisplay(val);
           return `"${String(val).replace(/"/g, '""')}"`;
         }).join(','))
       ];
@@ -4230,7 +4410,7 @@ function createJsonResponse(obj) {
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = `IT-Assets-${new Date().toISOString().split('T')[0]}.csv`;
+      link.download = `Hotel-IT-Assets-${new Date().toISOString().split('T')[0]}.csv`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -4259,7 +4439,7 @@ function createJsonResponse(obj) {
     function exportSchedulesToCSV() {
       if (schedules.length === 0) return showToast('ไม่มีข้อมูลแผนงานสำหรับส่งออก', 'info');
       downloadCSV(
-        `IT-Schedules-${new Date().toISOString().split('T')[0]}.csv`,
+        `Hotel-IT-Schedules-${new Date().toISOString().split('T')[0]}.csv`,
         ['กำหนดวัน', 'หัวข้องาน', 'ประเภทงาน', 'รหัสอุปกรณ์', 'ผู้รับผิดชอบ', 'งบประมาณ', 'สถานะ', 'หมายเหตุ'],
         schedules.map(s => [s.dueDate ? formatDateDisplay(s.dueDate) : '', s.title, s.type, s.assetTag, s.assignee, s.cost, s.status, s.notes])
       );
@@ -4268,7 +4448,7 @@ function createJsonResponse(obj) {
     function exportTransactionsToCSV() {
       if (transactions.length === 0) return showToast('ไม่มีข้อมูลยืม-คืน/โอนย้ายสำหรับส่งออก', 'info');
       downloadCSV(
-        `IT-Borrow-Transfer-${new Date().toISOString().split('T')[0]}.csv`,
+        `Hotel-IT-Borrow-Transfer-${new Date().toISOString().split('T')[0]}.csv`,
         ['วันที่ทำรายการ', 'ประเภท', 'รหัสอุปกรณ์', 'ชื่ออุปกรณ์', 'ต้นทาง', 'ผู้รับ/ผู้ยืม', 'แผนกปลายทาง', 'สถานที่ปลายทาง', 'กำหนดคืน', 'วันที่คืนจริง', 'สถานะ', 'หมายเหตุ'],
         transactions.map(t => [t.date ? formatDateDisplay(t.date) : '', t.type, t.assetTag, t.assetName, t.fromUser, t.toUser, t.toDepartment, t.toLocation, t.dueDate ? formatDateDisplay(t.dueDate) : '', t.returnDate ? formatDateDisplay(t.returnDate) : '', t.status, t.notes])
       );
@@ -4277,7 +4457,7 @@ function createJsonResponse(obj) {
     function exportTicketsToCSV() {
       if (tickets.length === 0) return showToast('ไม่มีข้อมูลใบแจ้งซ่อมสำหรับส่งออก', 'info');
       downloadCSV(
-        `IT-Repair-Tickets-${new Date().toISOString().split('T')[0]}.csv`,
+        `Hotel-IT-Repair-Tickets-${new Date().toISOString().split('T')[0]}.csv`,
         ['วันที่แจ้ง', 'รหัสอุปกรณ์', 'ชื่ออุปกรณ์', 'ผู้แจ้ง', 'แผนก/ติดต่อ', 'ความเร่งด่วน', 'อาการเสีย', 'สถานะ', 'ผู้ดำเนินการ', 'วิธีแก้ไข', 'วันที่เสร็จสิ้น', 'ค่าซ่อม'],
         tickets.map(t => [t.date ? formatDateDisplay(t.date) : '', t.assetTag, t.assetName, t.reporter, t.department, t.priority, t.issue, t.status, t.technician, t.resolution, t.resolvedDate ? formatDateDisplay(t.resolvedDate) : '', t.cost])
       );
@@ -4286,15 +4466,12 @@ function createJsonResponse(obj) {
     function exportMaintenanceToCSV() {
       if (maintenanceLogs.length === 0) return showToast('ไม่มีประวัติบำรุงรักษาสำหรับส่งออก', 'info');
       downloadCSV(
-        `IT-Maintenance-Logs-${new Date().toISOString().split('T')[0]}.csv`,
+        `Hotel-IT-Maintenance-Logs-${new Date().toISOString().split('T')[0]}.csv`,
         ['วันที่ดำเนินการ', 'รหัสอุปกรณ์', 'ชื่ออุปกรณ์', 'ประเภท', 'รายการที่ทำ', 'อะไหล่ที่เปลี่ยน', 'ผู้ดำเนินการ', 'ค่าใช้จ่าย', 'กำหนดรอบถัดไป', 'หมายเหตุ'],
         maintenanceLogs.map(m => [m.date ? formatDateDisplay(m.date) : '', m.assetTag, m.assetName, m.type, m.summary, m.parts, m.technician, m.cost, m.nextDueDate ? formatDateDisplay(m.nextDueDate) : '', m.notes])
       );
     }
 
-    /**
-     * แสดงข้อความแจ้งเตือนแบบ Toast (แทน alert)
-     */
     function showToast(message, type = 'info') {
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
@@ -4326,9 +4503,7 @@ function createJsonResponse(obj) {
       }, 3500);
     }
 
-    // เริ่มต้นการทำงานเมื่อโหลดหน้าเว็บเสร็จสมบูรณ์
     window.addEventListener('DOMContentLoaded', () => {
-      // รองรับการเปิดผ่านลิงก์ที่แนบพารามิเตอร์ ?gasUrl=... สำหรับพนักงานแจ้งซ่อม
       const params = new URLSearchParams(window.location.search);
       const urlParam = params.get('gasUrl');
       if (urlParam && urlParam.startsWith('https://script.google.com/')) {
