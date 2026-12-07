@@ -944,13 +944,13 @@
           <!-- Purchase Date -->
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">วันที่จัดซื้อ</label>
-            <input type="date" id="fieldPurchaseDate" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <input type="text" id="fieldPurchaseDate" data-date-input placeholder="วว/ดด/ปปปป" maxlength="10" inputmode="numeric" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
 
           <!-- Warranty Expiry -->
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">วันหมดประกัน</label>
-            <input type="date" id="fieldWarranty" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <input type="text" id="fieldWarranty" data-date-input placeholder="วว/ดด/ปปปป" maxlength="10" inputmode="numeric" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
 
           <!-- Notes -->
@@ -1001,7 +1001,7 @@
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">กำหนดวันดำเนินการ <span class="text-rose-500">*</span></label>
-            <input type="date" id="schFieldDueDate" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <input type="text" id="schFieldDueDate" data-date-input required placeholder="วว/ดด/ปปปป" maxlength="10" inputmode="numeric" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
 
           <!-- ตัวกรองช่วยเลือกอุปกรณ์ -->
@@ -1076,7 +1076,7 @@
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">วันที่ทำรายการ <span class="text-rose-500">*</span></label>
-            <input type="date" id="txFieldDate" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <input type="text" id="txFieldDate" data-date-input required placeholder="วว/ดด/ปปปป" maxlength="10" inputmode="numeric" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
 
           <!-- ตัวกรองช่วยเลือกอุปกรณ์ -->
@@ -1116,7 +1116,7 @@
           </div>
           <div id="txDueDateWrap">
             <label class="block text-xs font-semibold text-slate-700 mb-1">กำหนดวันส่งคืน</label>
-            <input type="date" id="txFieldDueDate" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <input type="text" id="txFieldDueDate" data-date-input placeholder="วว/ดด/ปปปป" maxlength="10" inputmode="numeric" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">สถานะรายการ</label>
@@ -1130,7 +1130,7 @@
           </div>
           <div id="txReturnDateWrap">
             <label class="block text-xs font-semibold text-slate-700 mb-1">วันที่รับคืนจริง (ถ้าคืนแล้ว)</label>
-            <input type="date" id="txFieldReturnDate" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <input type="text" id="txFieldReturnDate" data-date-input placeholder="วว/ดด/ปปปป" maxlength="10" inputmode="numeric" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
           <div class="sm:col-span-2">
             <label class="block text-xs font-semibold text-slate-700 mb-1">เหตุผล / หมายเหตุ</label>
@@ -1175,7 +1175,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">วันที่แจ้ง <span class="text-rose-500">*</span></label>
-            <input type="date" id="tkFieldDate" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <input type="text" id="tkFieldDate" data-date-input required placeholder="วว/ดด/ปปปป" maxlength="10" inputmode="numeric" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">ระดับความเร่งด่วน <span class="text-rose-500">*</span></label>
@@ -1241,7 +1241,7 @@
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">วันที่แก้ไขเสร็จสิ้น</label>
-              <input type="date" id="tkFieldResolvedDate" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <input type="text" id="tkFieldResolvedDate" data-date-input placeholder="วว/ดด/ปปปป" maxlength="10" inputmode="numeric" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">ค่าใช้จ่ายในการซ่อม (บาท)</label>
@@ -1288,7 +1288,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">วันที่ดำเนินการ <span class="text-rose-500">*</span></label>
-            <input type="date" id="mtFieldDate" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <input type="text" id="mtFieldDate" data-date-input required placeholder="วว/ดด/ปปปป" maxlength="10" inputmode="numeric" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">ประเภทการบำรุงรักษา <span class="text-rose-500">*</span></label>
@@ -1339,7 +1339,7 @@
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">กำหนดบำรุงรักษาครั้งถัดไป (ถ้ามี)</label>
-            <input type="date" id="mtFieldNextDate" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <input type="text" id="mtFieldNextDate" data-date-input placeholder="วว/ดด/ปปปป" maxlength="10" inputmode="numeric" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
           <div class="sm:col-span-2">
             <label class="block text-xs font-semibold text-slate-700 mb-1">รายละเอียดเพิ่มเติม / ผลการทดสอบ</label>
@@ -1697,7 +1697,12 @@ function createJsonResponse(obj) {
 
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">วันที่เริ่มยืม <span class="text-rose-500">*</span></label>
-            <input type="date" id="gbFieldDate" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <input type="text" id="gbFieldDate" data-date-input required placeholder="วว/ดด/ปปปป" maxlength="10" inputmode="numeric" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">กำหนดวันส่งคืน <span class="text-rose-500">*</span></label>
+            <input type="text" id="gbFieldDueDate" data-date-input required placeholder="วว/ดด/ปปปป" maxlength="10" inputmode="numeric" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
           </div>
 
           <div>
@@ -2264,8 +2269,8 @@ function createJsonResponse(obj) {
       const today = new Date();
       const nextWeek = new Date(today);
       nextWeek.setDate(today.getDate() + 7);
-      document.getElementById('gbFieldDate').value = today.toISOString().split('T')[0];
-      document.getElementById('gbFieldDueDate').value = nextWeek.toISOString().split('T')[0];
+      setDateField('gbFieldDate', today.toISOString().split('T')[0]);
+      setDateField('gbFieldDueDate', nextWeek.toISOString().split('T')[0]);
 
       document.getElementById('guestBorrowModal').classList.remove('hidden');
       lucide.createIcons();
@@ -2284,8 +2289,10 @@ function createJsonResponse(obj) {
         return;
       }
 
-      const startDate = document.getElementById('gbFieldDate').value;
-      const dueDate = document.getElementById('gbFieldDueDate').value;
+      const startDate = getDateFieldIso('gbFieldDate', 'วันที่เริ่มยืม');
+      if (startDate === null) return;
+      const dueDate = getDateFieldIso('gbFieldDueDate', 'กำหนดวันส่งคืน');
+      if (dueDate === null) return;
       if (dueDate && startDate && dueDate < startDate) {
         showToast('กำหนดวันส่งคืนต้องไม่น้อยกว่าวันที่เริ่มยืม', 'error');
         return;
@@ -2796,8 +2803,10 @@ function createJsonResponse(obj) {
       const str = String(val).trim();
       if (/^\d{4}-\d{2}-\d{2}/.test(str)) return str.slice(0, 10);
       if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(str)) {
-        const [d, m, y] = str.split('/');
-        return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
+        const [d, m, yRaw] = str.split('/');
+        let y = parseInt(yRaw, 10);
+        if (y > 2400) y -= 543;
+        return `${String(y).padStart(4, '0')}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
       }
       const parsed = new Date(str);
       if (!isNaN(parsed.getTime())) {
@@ -2811,6 +2820,103 @@ function createJsonResponse(obj) {
       if (!iso) return '-';
       const [y, m, d] = iso.split('-');
       return `${d}/${m}/${y}`;
+    }
+
+    function toDDMMYYYY(dateStr) {
+      const iso = toInputDate(dateStr);
+      if (!iso) return '';
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function parseDDMMYYYYToIso(val) {
+      const str = String(val || '').trim();
+      if (!str) return '';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+      const match = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      if (!match) return null;
+      const d = parseInt(match[1], 10);
+      const m = parseInt(match[2], 10);
+      let y = parseInt(match[3], 10);
+      if (y > 2400) y -= 543;
+      if (m < 1 || m > 12 || d < 1 || d > 31 || y < 1900 || y > 2300) return null;
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
+      return `${String(y).padStart(4, '0')}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    }
+
+    function setDateField(id, dateVal) {
+      const textInput = document.getElementById(id);
+      if (!textInput) return;
+      const iso = toInputDate(dateVal);
+      textInput.value = iso ? toDDMMYYYY(iso) : '';
+      const picker = textInput.parentElement?.querySelector('.date-native-picker');
+      if (picker) picker.value = iso || '';
+    }
+
+    function getDateFieldIso(id, label = 'วันที่') {
+      const textInput = document.getElementById(id);
+      if (!textInput) return '';
+      const iso = parseDDMMYYYYToIso(textInput.value);
+      if (iso === null) {
+        showToast(`รูปแบบ${label}ไม่ถูกต้อง กรุณากรอกเป็น วัน/เดือน/ปี (เช่น 07/12/2026)`, 'error');
+        textInput.focus();
+        return null;
+      }
+      return iso;
+    }
+
+    function initDateInputs() {
+      document.querySelectorAll('input[data-date-input]').forEach(textInput => {
+        if (textInput.dataset.dateEnhanced === '1') return;
+        textInput.dataset.dateEnhanced = '1';
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'relative flex items-center w-full';
+        textInput.parentNode.insertBefore(wrapper, textInput);
+        wrapper.appendChild(textInput);
+        textInput.classList.add('pr-10');
+
+        const pickerBtn = document.createElement('div');
+        pickerBtn.title = 'เลือกวันที่จากปฏิทิน';
+        pickerBtn.className = 'absolute right-2 flex items-center justify-center w-7 h-7 rounded-lg hover:bg-slate-100 text-slate-500 transition';
+        pickerBtn.innerHTML = `
+          <i data-lucide="calendar" class="w-4 h-4 pointer-events-none"></i>
+          <input type="date" tabindex="-1" aria-label="เลือกวันที่จากปฏิทิน" class="date-native-picker absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+        `;
+        wrapper.appendChild(pickerBtn);
+
+        const picker = pickerBtn.querySelector('.date-native-picker');
+
+        textInput.addEventListener('input', (e) => {
+          if (e.inputType && e.inputType.startsWith('delete')) return;
+          const digits = textInput.value.replace(/\D/g, '').slice(0, 8);
+          if (digits.length >= 5) {
+            textInput.value = `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+          } else if (digits.length >= 3) {
+            textInput.value = `${digits.slice(0, 2)}/${digits.slice(2)}`;
+          } else {
+            textInput.value = digits;
+          }
+          const iso = parseDDMMYYYYToIso(textInput.value);
+          if (iso) picker.value = iso;
+        });
+
+        textInput.addEventListener('blur', () => {
+          const iso = parseDDMMYYYYToIso(textInput.value);
+          if (iso) {
+            textInput.value = toDDMMYYYY(iso);
+            picker.value = iso;
+          }
+        });
+
+        picker.addEventListener('change', () => {
+          if (picker.value) {
+            textInput.value = toDDMMYYYY(picker.value);
+          }
+        });
+      });
+      lucide.createIcons();
     }
 
     function escapeHtml(str) {
@@ -3093,12 +3199,14 @@ function createJsonResponse(obj) {
         document.getElementById('fieldAssignee').value = item.assignee || '';
         document.getElementById('fieldDepartment').value = item.department || '';
         document.getElementById('fieldLocation').value = item.location || '';
-        document.getElementById('fieldPurchaseDate').value = toInputDate(item.purchaseDate);
-        document.getElementById('fieldWarranty').value = toInputDate(item.warrantyExpiry);
+        setDateField('fieldPurchaseDate', item.purchaseDate);
+        setDateField('fieldWarranty', item.warrantyExpiry);
         document.getElementById('fieldNotes').value = item.notes || '';
       } else {
         document.getElementById('modalTitle').textContent = 'เพิ่มอุปกรณ์ไอทีใหม่';
         document.getElementById('fieldId').value = '';
+        setDateField('fieldPurchaseDate', '');
+        setDateField('fieldWarranty', '');
         generateAutoAssetTag();
       }
 
@@ -3123,8 +3231,8 @@ function createJsonResponse(obj) {
       document.getElementById('fieldAssignee').value = '';
       document.getElementById('fieldDepartment').value = item.department || '';
       document.getElementById('fieldLocation').value = item.location || '';
-      document.getElementById('fieldPurchaseDate').value = toInputDate(item.purchaseDate);
-      document.getElementById('fieldWarranty').value = toInputDate(item.warrantyExpiry);
+      setDateField('fieldPurchaseDate', item.purchaseDate);
+      setDateField('fieldWarranty', item.warrantyExpiry);
       document.getElementById('fieldNotes').value = item.notes || '';
       showToast('คัดลอกสเปกอุปกรณ์แล้ว กรุณากรอก Serial Number ใหม่', 'info');
     }
@@ -3134,6 +3242,11 @@ function createJsonResponse(obj) {
       const existingId = document.getElementById('fieldId').value;
       const isEdit = Boolean(existingId);
       const assetTag = document.getElementById('fieldTag').value.trim();
+
+      const purchaseDate = getDateFieldIso('fieldPurchaseDate', 'วันที่จัดซื้อ');
+      if (purchaseDate === null) return;
+      const warrantyExpiry = getDateFieldIso('fieldWarranty', 'วันหมดประกัน');
+      if (warrantyExpiry === null) return;
 
       const duplicateTag = assets.find(a =>
         String(a.assetTag || '').trim().toLowerCase() === assetTag.toLowerCase() &&
@@ -3154,8 +3267,8 @@ function createJsonResponse(obj) {
         assignee: document.getElementById('fieldAssignee').value.trim(),
         department: document.getElementById('fieldDepartment').value.trim(),
         location: document.getElementById('fieldLocation').value.trim(),
-        purchaseDate: document.getElementById('fieldPurchaseDate').value,
-        warrantyExpiry: document.getElementById('fieldWarranty').value,
+        purchaseDate,
+        warrantyExpiry,
         notes: document.getElementById('fieldNotes').value.trim(),
         updatedAt: new Date().toISOString().split('T')[0]
       };
@@ -3326,7 +3439,7 @@ function createJsonResponse(obj) {
         document.getElementById('schFieldId').value = item.id;
         document.getElementById('schFieldTitle').value = item.title || '';
         document.getElementById('schFieldType').value = item.type || 'เปลี่ยนแบต UPS';
-        document.getElementById('schFieldDueDate').value = toInputDate(item.dueDate);
+        setDateField('schFieldDueDate', item.dueDate);
         filterModalAssetSelect('sch', item.assetTag || '');
         document.getElementById('schFieldStatus').value = item.status || 'รอดำเนินการ';
         document.getElementById('schFieldAssignee').value = item.assignee || '';
@@ -3335,6 +3448,7 @@ function createJsonResponse(obj) {
       } else {
         document.getElementById('schModalTitle').textContent = 'เพิ่มแผนงานล่วงหน้า';
         document.getElementById('schFieldId').value = '';
+        setDateField('schFieldDueDate', '');
       }
       document.getElementById('scheduleModal').classList.remove('hidden');
       lucide.createIcons();
@@ -3349,12 +3463,15 @@ function createJsonResponse(obj) {
       const existingId = document.getElementById('schFieldId').value;
       const isEdit = Boolean(existingId);
 
+      const dueDate = getDateFieldIso('schFieldDueDate', 'กำหนดวันดำเนินการ');
+      if (dueDate === null) return;
+
       const itemData = {
         id: isEdit ? existingId : 'SCH-' + Date.now(),
         title: document.getElementById('schFieldTitle').value.trim(),
         type: document.getElementById('schFieldType').value,
         assetTag: document.getElementById('schFieldAssetTag').value,
-        dueDate: document.getElementById('schFieldDueDate').value,
+        dueDate,
         status: document.getElementById('schFieldStatus').value,
         assignee: document.getElementById('schFieldAssignee').value.trim(),
         cost: document.getElementById('schFieldCost').value || 0,
@@ -3587,21 +3704,23 @@ function createJsonResponse(obj) {
         document.getElementById('txModalTitle').textContent = 'แก้ไขรายการยืม / โอนย้าย';
         document.getElementById('txFieldId').value = item.id;
         document.getElementById('txFieldType').value = item.type || 'ยืมอุปกรณ์';
-        document.getElementById('txFieldDate').value = toInputDate(item.date);
+        setDateField('txFieldDate', item.date);
         filterModalAssetSelect('tx', item.assetId || '');
         document.getElementById('txFieldFromUser').value = item.fromUser || '';
         document.getElementById('txFieldToUser').value = item.toUser || '';
         document.getElementById('txFieldToDept').value = item.toDepartment || '';
         document.getElementById('txFieldToLocation').value = item.toLocation || '';
-        document.getElementById('txFieldDueDate').value = toInputDate(item.dueDate);
+        setDateField('txFieldDueDate', item.dueDate);
         document.getElementById('txFieldStatus').value = item.status || 'กำลังยืม';
-        document.getElementById('txFieldReturnDate').value = toInputDate(item.returnDate);
+        setDateField('txFieldReturnDate', item.returnDate);
         document.getElementById('txFieldNotes').value = item.notes || '';
         document.getElementById('txSyncAssetCheck').checked = false;
       } else {
         document.getElementById('txModalTitle').textContent = 'บันทึกการยืม / โอนย้ายอุปกรณ์';
         document.getElementById('txFieldId').value = '';
-        document.getElementById('txFieldDate').value = new Date().toISOString().split('T')[0];
+        setDateField('txFieldDate', new Date().toISOString().split('T')[0]);
+        setDateField('txFieldDueDate', '');
+        setDateField('txFieldReturnDate', '');
         document.getElementById('txSyncAssetCheck').checked = true;
       }
       toggleTxTypeFields();
@@ -3633,10 +3752,17 @@ function createJsonResponse(obj) {
       const assetId = document.getElementById('txFieldAssetId').value;
       const asset = assets.find(a => String(a.id) === String(assetId));
 
+      const txDate = getDateFieldIso('txFieldDate', 'วันที่ทำรายการ');
+      if (txDate === null) return;
+      const txDueDate = getDateFieldIso('txFieldDueDate', 'กำหนดวันส่งคืน');
+      if (txDueDate === null) return;
+      const txReturnDate = getDateFieldIso('txFieldReturnDate', 'วันที่รับคืนจริง');
+      if (txReturnDate === null) return;
+
       const itemData = {
         id: isEdit ? existingId : 'TX-' + Date.now(),
         type: document.getElementById('txFieldType').value,
-        date: document.getElementById('txFieldDate').value,
+        date: txDate,
         assetId,
         assetTag: asset ? asset.assetTag : '',
         assetName: asset ? asset.name : '',
@@ -3644,8 +3770,8 @@ function createJsonResponse(obj) {
         toUser: document.getElementById('txFieldToUser').value.trim(),
         toDepartment: document.getElementById('txFieldToDept').value.trim(),
         toLocation: document.getElementById('txFieldToLocation').value.trim(),
-        dueDate: document.getElementById('txFieldDueDate').value,
-        returnDate: document.getElementById('txFieldReturnDate').value,
+        dueDate: txDueDate,
+        returnDate: txReturnDate,
         status: document.getElementById('txFieldStatus').value,
         notes: document.getElementById('txFieldNotes').value.trim(),
         updatedAt: new Date().toISOString().split('T')[0]
@@ -3925,7 +4051,7 @@ function createJsonResponse(obj) {
         if (!item) return;
         document.getElementById('tkModalTitle').textContent = 'อัปเดตสถานะ & บันทึกการแก้ไขปัญหา';
         document.getElementById('tkFieldId').value = item.id;
-        document.getElementById('tkFieldDate').value = toInputDate(item.date);
+        setDateField('tkFieldDate', item.date);
         document.getElementById('tkFieldPriority').value = item.priority || 'ปกติ';
         filterModalAssetSelect('tk', item.assetId || '');
         document.getElementById('tkFieldReporter').value = item.reporter || '';
@@ -3933,14 +4059,15 @@ function createJsonResponse(obj) {
         document.getElementById('tkFieldIssue').value = item.issue || '';
         document.getElementById('tkFieldStatus').value = item.status || 'รอตรวจสอบ';
         document.getElementById('tkFieldTech').value = item.technician || '';
-        document.getElementById('tkFieldResolvedDate').value = toInputDate(item.resolvedDate);
+        setDateField('tkFieldResolvedDate', item.resolvedDate);
         document.getElementById('tkFieldCost').value = item.cost || '';
         document.getElementById('tkFieldResolution').value = item.resolution || '';
         document.getElementById('tkSyncAssetCheck').checked = true;
       } else {
         document.getElementById('tkModalTitle').textContent = 'แจ้งปัญหาอุปกรณ์ไอที';
         document.getElementById('tkFieldId').value = '';
-        document.getElementById('tkFieldDate').value = new Date().toISOString().split('T')[0];
+        setDateField('tkFieldDate', new Date().toISOString().split('T')[0]);
+        setDateField('tkFieldResolvedDate', '');
         document.getElementById('tkFieldStatus').value = 'รอตรวจสอบ';
         document.getElementById('tkSyncAssetCheck').checked = false;
       }
@@ -3959,9 +4086,14 @@ function createJsonResponse(obj) {
       const assetId = document.getElementById('tkFieldAssetId').value;
       const asset = assets.find(a => String(a.id) === String(assetId));
 
+      const tkDate = getDateFieldIso('tkFieldDate', 'วันที่แจ้ง');
+      if (tkDate === null) return;
+      const tkResolvedDate = getDateFieldIso('tkFieldResolvedDate', 'วันที่แก้ไขเสร็จสิ้น');
+      if (tkResolvedDate === null) return;
+
       const itemData = {
         id: isEdit ? existingId : 'TK-' + Date.now(),
-        date: document.getElementById('tkFieldDate').value,
+        date: tkDate,
         assetId,
         assetTag: asset ? asset.assetTag : '',
         assetName: asset ? asset.name : '',
@@ -3972,7 +4104,7 @@ function createJsonResponse(obj) {
         status: document.getElementById('tkFieldStatus').value,
         technician: document.getElementById('tkFieldTech').value.trim(),
         resolution: document.getElementById('tkFieldResolution').value.trim(),
-        resolvedDate: document.getElementById('tkFieldResolvedDate').value,
+        resolvedDate: tkResolvedDate,
         cost: document.getElementById('tkFieldCost').value || 0,
         updatedAt: new Date().toISOString().split('T')[0]
       };
@@ -4127,19 +4259,20 @@ function createJsonResponse(obj) {
         if (!item) return;
         document.getElementById('mtModalTitle').textContent = 'แก้ไขประวัติการบำรุงรักษา';
         document.getElementById('mtFieldId').value = item.id;
-        document.getElementById('mtFieldDate').value = toInputDate(item.date);
+        setDateField('mtFieldDate', item.date);
         document.getElementById('mtFieldType').value = item.type || 'เปลี่ยนแบตเตอรี่';
         filterModalAssetSelect('mt', item.assetId || '');
         document.getElementById('mtFieldSummary').value = item.summary || '';
         document.getElementById('mtFieldTech').value = item.technician || '';
         document.getElementById('mtFieldCost').value = item.cost || '';
         document.getElementById('mtFieldParts').value = item.parts || '';
-        document.getElementById('mtFieldNextDate').value = toInputDate(item.nextDueDate);
+        setDateField('mtFieldNextDate', item.nextDueDate);
         document.getElementById('mtFieldNotes').value = item.notes || '';
       } else {
         document.getElementById('mtModalTitle').textContent = 'บันทึกการบำรุงรักษา / แก้ไขอุปกรณ์';
         document.getElementById('mtFieldId').value = '';
-        document.getElementById('mtFieldDate').value = new Date().toISOString().split('T')[0];
+        setDateField('mtFieldDate', new Date().toISOString().split('T')[0]);
+        setDateField('mtFieldNextDate', '');
       }
       document.getElementById('maintenanceModal').classList.remove('hidden');
       lucide.createIcons();
@@ -4156,9 +4289,14 @@ function createJsonResponse(obj) {
       const assetId = document.getElementById('mtFieldAssetId').value;
       const asset = assets.find(a => String(a.id) === String(assetId));
 
+      const mtDate = getDateFieldIso('mtFieldDate', 'วันที่ดำเนินการ');
+      if (mtDate === null) return;
+      const mtNextDate = getDateFieldIso('mtFieldNextDate', 'กำหนดบำรุงรักษาครั้งถัดไป');
+      if (mtNextDate === null) return;
+
       const itemData = {
         id: isEdit ? existingId : 'MT-' + Date.now(),
-        date: document.getElementById('mtFieldDate').value,
+        date: mtDate,
         assetId,
         assetTag: asset ? asset.assetTag : '',
         assetName: asset ? asset.name : '',
@@ -4167,7 +4305,7 @@ function createJsonResponse(obj) {
         parts: document.getElementById('mtFieldParts').value.trim(),
         technician: document.getElementById('mtFieldTech').value.trim(),
         cost: document.getElementById('mtFieldCost').value || 0,
-        nextDueDate: document.getElementById('mtFieldNextDate').value,
+        nextDueDate: mtNextDate,
         notes: document.getElementById('mtFieldNotes').value.trim(),
         updatedAt: new Date().toISOString().split('T')[0]
       };
@@ -4509,6 +4647,7 @@ function createJsonResponse(obj) {
       if (urlParam && urlParam.startsWith('https://script.google.com/')) {
         localStorage.setItem(STORAGE_KEY_URL, urlParam.trim());
       }
+      initDateInputs();
       lucide.createIcons();
       initAuth();
       loadData();
