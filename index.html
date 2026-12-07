@@ -63,7 +63,11 @@
         <!-- Action Buttons -->
         <div class="flex items-center gap-2">
           <!-- ปุ่มสำหรับผู้ใช้งานทั่วไป (ยังไม่ล็อกอิน) -->
-          <div id="guestHeaderActions" class="flex items-center gap-2">
+          <div id="guestHeaderActions" class="flex flex-wrap items-center gap-2">
+            <button onclick="openGuestBorrowModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-white bg-emerald-600 rounded-xl hover:bg-emerald-700 shadow-sm shadow-emerald-200 active:scale-95 transition cursor-pointer">
+              <i data-lucide="hand-helping" class="w-4 h-4"></i>
+              <span>ยืมอุปกรณ์</span>
+            </button>
             <button onclick="openTicketModal(null, true)" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-white bg-rose-600 rounded-xl hover:bg-rose-700 shadow-sm shadow-rose-200 active:scale-95 transition cursor-pointer">
               <i data-lucide="life-buoy" class="w-4 h-4"></i>
               <span>แจ้งปัญหาอุปกรณ์</span>
@@ -149,15 +153,19 @@
         <div class="max-w-3xl space-y-4">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-indigo-100 text-xs font-medium backdrop-blur-sm">
             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-            <span>บริการแจ้งซ่อมอุปกรณ์ไอทีสำหรับพนักงาน (ไม่ต้องเข้าสู่ระบบ)</span>
+            <span>บริการด้านไอทีสำหรับพนักงาน (ไม่ต้องเข้าสู่ระบบ)</span>
           </div>
           <h2 class="text-2xl sm:text-3xl font-bold leading-snug">
-            พบปัญหาการใช้งานอุปกรณ์ไอทีใช่ไหม?
+            ศูนย์บริการแจ้งซ่อม &amp; ขอยืมอุปกรณ์ไอที
           </h2>
           <p class="text-sm sm:text-base text-indigo-100 leading-relaxed">
-            สามารถแจ้งซ่อมคอมพิวเตอร์ โน้ตบุ๊ก ปริ้นเตอร์ อินเทอร์เน็ต หรืออุปกรณ์สำนักงานได้ทันที พร้อมติดตามความคืบหน้าการแก้ไขได้ด้านล่าง
+            สามารถส่งคำขอยืมอุปกรณ์ไอทีที่พร้อมใช้งาน (เช่น โน้ตบุ๊ก อุปกรณ์นำเสนอ) หรือแจ้งซ่อมอุปกรณ์ที่พบปัญหาได้ทันที พร้อมติดตามสถานะด้านล่าง
           </p>
           <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button onclick="openGuestBorrowModal()" class="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-500 rounded-xl shadow-md shadow-emerald-950/30 active:scale-95 transition cursor-pointer">
+              <i data-lucide="hand-helping" class="w-5 h-5"></i>
+              <span>ขอยืมอุปกรณ์ไอที</span>
+            </button>
             <button onclick="openTicketModal(null, true)" class="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-rose-600 hover:bg-rose-500 rounded-xl shadow-md shadow-rose-950/30 active:scale-95 transition cursor-pointer">
               <i data-lucide="life-buoy" class="w-5 h-5"></i>
               <span>แจ้งปัญหาอุปกรณ์ทันที</span>
@@ -170,35 +178,103 @@
         </div>
       </section>
 
-      <!-- Public Repair Ticket Tracker (Read-only) -->
+      <!-- Public Self-Service Tracker (Tickets & Borrow Requests) -->
       <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
-              <i data-lucide="search-check" class="w-5 h-5 text-indigo-600"></i>
-              <span>ติดตามสถานะการแจ้งซ่อม</span>
-            </h3>
-            <p class="text-xs text-slate-500 mt-0.5">ค้นหาด้วยรหัสทรัพย์สิน ชื่ออุปกรณ์ ชื่อผู้แจ้ง หรืออาการเสีย</p>
-          </div>
-          <div class="flex items-center gap-2 w-full sm:w-auto">
-            <div class="relative flex-1 sm:w-72">
-              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-              <input type="text" id="guestTicketSearch" oninput="renderGuestTickets()" placeholder="ค้นหาใบแจ้งซ่อม..." class="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition">
+        <!-- Sub-navigation Tabs for Guest -->
+        <div class="px-4 sm:px-5 pt-3 border-b border-slate-200 flex items-center gap-2 overflow-x-auto bg-slate-50/70">
+          <button onclick="switchGuestSubTab('tickets')" id="guestTab-tickets" class="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-indigo-600 text-indigo-600 whitespace-nowrap transition cursor-pointer">
+            <i data-lucide="wrench" class="w-4 h-4"></i>
+            <span>ติดตามสถานะแจ้งซ่อม</span>
+            <span id="guestBadge-tickets" class="px-2 py-0.5 text-xs rounded-full bg-indigo-100 text-indigo-700">0</span>
+          </button>
+          <button onclick="switchGuestSubTab('borrow')" id="guestTab-borrow" class="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap transition cursor-pointer">
+            <i data-lucide="hand-helping" class="w-4 h-4"></i>
+            <span>ยืมอุปกรณ์ &amp; สถานะคำขอยืม</span>
+            <span id="guestBadge-borrow" class="px-2 py-0.5 text-xs rounded-full bg-emerald-100 text-emerald-700">0</span>
+          </button>
+        </div>
+
+        <!-- Guest Sub-View 1: Repair Ticket Tracker -->
+        <div id="guestSubView-tickets">
+          <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="search-check" class="w-5 h-5 text-indigo-600"></i>
+                <span>ติดตามสถานะการแจ้งซ่อม</span>
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">ค้นหาด้วยรหัสทรัพย์สิน ชื่ออุปกรณ์ ชื่อผู้แจ้ง หรืออาการเสีย</p>
             </div>
-            <button onclick="loadData()" title="อัปเดตสถานะล่าสุด" class="p-2 text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer shrink-0">
-              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-            </button>
+            <div class="flex items-center gap-2 w-full sm:w-auto">
+              <div class="relative flex-1 sm:w-72">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="guestTicketSearch" oninput="renderGuestTickets()" placeholder="ค้นหาใบแจ้งซ่อม..." class="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition">
+              </div>
+              <button onclick="loadData()" title="อัปเดตสถานะล่าสุด" class="p-2 text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer shrink-0">
+                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="guestTicketList" class="divide-y divide-slate-100"></div>
+
+          <div id="guestTicketEmpty" class="hidden py-12 px-4 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-2">
+              <i data-lucide="inbox" class="w-6 h-6"></i>
+            </div>
+            <p class="text-sm font-medium text-slate-700">ยังไม่มีรายการแจ้งซ่อมในระบบ</p>
+            <p class="text-xs text-slate-500 mt-1">หากพบปัญหาอุปกรณ์ สามารถกดปุ่ม "แจ้งปัญหาอุปกรณ์ทันที" ด้านบนได้เลย</p>
           </div>
         </div>
 
-        <div id="guestTicketList" class="divide-y divide-slate-100"></div>
-
-        <div id="guestTicketEmpty" class="hidden py-12 px-4 text-center">
-          <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-2">
-            <i data-lucide="inbox" class="w-6 h-6"></i>
+        <!-- Guest Sub-View 2: Available Assets & Borrow Status -->
+        <div id="guestSubView-borrow" class="hidden">
+          <!-- Available Assets Quick Borrow Bar -->
+          <div class="p-4 sm:p-5 bg-emerald-50/50 border-b border-slate-200 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="text-sm font-bold text-emerald-950 flex items-center gap-1.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i>
+                  <span>อุปกรณ์ที่พร้อมให้ยืมในคลังตอนนี้ (<span id="guestAvailableAssetCount">0</span> รายการ)</span>
+                </h4>
+                <p class="text-xs text-emerald-800/80">กดปุ่ม "ขอยืมรายการนี้" เพื่อส่งคำขอยืมอุปกรณ์ได้ทันที</p>
+              </div>
+              <button onclick="openGuestBorrowModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-sm transition cursor-pointer">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>กรอกแบบฟอร์มขอยืม</span>
+              </button>
+            </div>
+            <div id="guestAvailableAssetGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
           </div>
-          <p class="text-sm font-medium text-slate-700">ยังไม่มีรายการแจ้งซ่อมในระบบ</p>
-          <p class="text-xs text-slate-500 mt-1">หากพบปัญหาอุปกรณ์ สามารถกดปุ่ม "แจ้งปัญหาอุปกรณ์ทันที" ด้านบนได้เลย</p>
+
+          <!-- Borrow Requests Search & List -->
+          <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="clipboard-list" class="w-5 h-5 text-emerald-600"></i>
+                <span>ติดตามสถานะคำขอยืมอุปกรณ์</span>
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">ตรวจสอบสถานะการอนุมัติ กำหนดวันส่งคืน และประวัติการยืม</p>
+            </div>
+            <div class="flex items-center gap-2 w-full sm:w-auto">
+              <div class="relative flex-1 sm:w-72">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="guestBorrowSearch" oninput="renderGuestBorrows()" placeholder="ค้นหาชื่อผู้ยืม, รหัสอุปกรณ์..." class="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
+              </div>
+              <button onclick="loadData()" title="อัปเดตสถานะล่าสุด" class="p-2 text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer shrink-0">
+                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="guestBorrowList" class="divide-y divide-slate-100"></div>
+
+          <div id="guestBorrowEmpty" class="hidden py-12 px-4 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-2">
+              <i data-lucide="hand-helping" class="w-6 h-6"></i>
+            </div>
+            <p class="text-sm font-medium text-slate-700">ยังไม่มีรายการขอยืมอุปกรณ์</p>
+            <p class="text-xs text-slate-500 mt-1">สามารถกดปุ่ม "ขอยืมอุปกรณ์ไอที" เพื่อส่งคำขอยืมได้ทันที</p>
+          </div>
         </div>
       </section>
     </div>
@@ -536,9 +612,11 @@
             </select>
             <select id="txStatusFilter" onchange="renderTransactions()" class="px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
               <option value="">ทุกสถานะ</option>
+              <option value="รออนุมัติยืม">รออนุมัติยืม</option>
               <option value="กำลังยืม">กำลังยืม</option>
               <option value="คืนแล้ว">คืนแล้ว</option>
               <option value="โอนย้ายสำเร็จ">โอนย้ายสำเร็จ</option>
+              <option value="ไม่อนุมัติ">ไม่อนุมัติ</option>
             </select>
           </div>
           <div class="flex items-center gap-2">
@@ -1029,9 +1107,11 @@
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">สถานะรายการ</label>
             <select id="txFieldStatus" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
+              <option value="รออนุมัติยืม">รออนุมัติยืม</option>
               <option value="กำลังยืม">กำลังยืม</option>
               <option value="คืนแล้ว">คืนแล้ว</option>
               <option value="โอนย้ายสำเร็จ">โอนย้ายสำเร็จ</option>
+              <option value="ไม่อนุมัติ">ไม่อนุมัติ</option>
             </select>
           </div>
           <div id="txReturnDateWrap">
@@ -1537,6 +1617,79 @@ function createJsonResponse(obj) {
     </div>
   </div>
 
+  <!-- ==================== MODAL: GUEST BORROW REQUEST (สำหรับผู้ใช้งานทั่วไป) ==================== -->
+  <div id="guestBorrowModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-2xl overflow-hidden my-8">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-emerald-50/80">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="hand-helping" class="w-5 h-5 text-emerald-600"></i>
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">แบบฟอร์มขอยืมอุปกรณ์ไอที</h2>
+            <p class="text-xs text-slate-500">เลือกอุปกรณ์ที่พร้อมใช้งานและระบุช่วงเวลาที่ต้องการยืม</p>
+          </div>
+        </div>
+        <button onclick="closeGuestBorrowModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200 transition cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="guestBorrowForm" onsubmit="handleSaveGuestBorrow(event)" class="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">เลือกอุปกรณ์ที่ต้องการยืม <span class="text-rose-500">*</span></label>
+            <select id="gbFieldAssetId" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+              <option value="">-- กรุณาเลือกอุปกรณ์ที่พร้อมใช้งาน --</option>
+            </select>
+            <p id="gbNoAvailableHint" class="hidden text-xs text-rose-600 mt-1">* ขณะนี้ไม่มีอุปกรณ์สถานะ "พร้อมใช้งาน" ว่างอยู่ในคลัง</p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">วันที่เริ่มยืม <span class="text-rose-500">*</span></label>
+            <input type="date" id="gbFieldDate" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">กำหนดวันส่งคืน <span class="text-rose-500">*</span></label>
+            <input type="date" id="gbFieldDueDate" required class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">ชื่อ-นามสกุล ผู้ยืม <span class="text-rose-500">*</span></label>
+            <input type="text" id="gbFieldToUser" required placeholder="เช่น วิชัย ใจดี" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">แผนก / เบอร์ติดต่อ <span class="text-rose-500">*</span></label>
+            <input type="text" id="gbFieldToDept" required placeholder="เช่น ฝ่ายขาย (โทร 081-xxx-xxxx)" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">สถานที่นำไปใช้งาน</label>
+            <input type="text" id="gbFieldToLocation" list="locationSuggestions" placeholder="เช่น ห้องประชุม 2, ออกบูธนอกสถานที่, Work From Home" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">เหตุผล / วัตถุประสงค์การยืม <span class="text-rose-500">*</span></label>
+            <textarea id="gbFieldNotes" required rows="2" placeholder="เช่น ใช้สำหรับนำเสนองานลูกค้าต่างจังหวัด ต้องการสายชาร์จและเมาส์ด้วย" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+          </div>
+        </div>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800 flex items-start gap-2">
+          <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+          <span>เมื่อส่งคำขอแล้ว รายการจะมีสถานะ <strong>"รออนุมัติยืม"</strong> เพื่อให้เจ้าหน้าที่ IT ตรวจสอบและส่งมอบอุปกรณ์</span>
+        </div>
+
+        <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeGuestBorrowModal()" class="px-4 py-2.5 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer">ยกเลิก</button>
+          <button type="submit" id="saveGbBtn" class="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-sm transition cursor-pointer">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span>ส่งคำขอยืมอุปกรณ์</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
   <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
 
@@ -1561,6 +1714,7 @@ function createJsonResponse(obj) {
     let sheetUsers = [];
     let currentUser = null;
     let activeTab = 'assets';
+    let guestSubTab = 'tickets';
     let deleteTarget = null;
     let selectedAssetIds = new Set();
     let isAutoGeneratedTag = false;
@@ -1684,9 +1838,37 @@ function createJsonResponse(obj) {
           const el = document.getElementById(vId);
           if (el) el.classList.add('hidden');
         });
-        renderGuestTickets();
+        renderGuestPortal();
       }
       lucide.createIcons();
+    }
+
+    function switchGuestSubTab(tab) {
+      guestSubTab = tab;
+      ['tickets', 'borrow'].forEach(t => {
+        const btn = document.getElementById(`guestTab-${t}`);
+        const view = document.getElementById(`guestSubView-${t}`);
+        if (btn) {
+          btn.className = t === tab
+            ? 'inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-indigo-600 text-indigo-600 whitespace-nowrap transition cursor-pointer'
+            : 'inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap transition cursor-pointer';
+        }
+        if (view) {
+          view.classList.toggle('hidden', t !== tab);
+        }
+      });
+      renderGuestPortal();
+    }
+
+    function renderGuestPortal() {
+      const tkBadge = document.getElementById('guestBadge-tickets');
+      if (tkBadge) tkBadge.textContent = tickets.length;
+      const borrowTxs = transactions.filter(t => t.type === 'ยืมอุปกรณ์');
+      const brBadge = document.getElementById('guestBadge-borrow');
+      if (brBadge) brBadge.textContent = borrowTxs.length;
+
+      renderGuestTickets();
+      renderGuestBorrows();
     }
 
     function renderGuestTickets() {
@@ -1700,7 +1882,7 @@ function createJsonResponse(obj) {
       const emptyEl = document.getElementById('guestTicketEmpty');
       if (!listEl || !emptyEl) return;
 
-      if (!currentUser) {
+      if (!currentUser && guestSubTab === 'tickets') {
         const footer = document.getElementById('recordCountFooter');
         if (footer) footer.textContent = `แสดงสถานะใบแจ้งซ่อม ${filtered.length} รายการ`;
       }
@@ -1741,6 +1923,211 @@ function createJsonResponse(obj) {
       `).join('');
 
       lucide.createIcons();
+    }
+
+    function renderGuestBorrows() {
+      const availableAssets = assets.filter(a => a.status === 'พร้อมใช้งาน');
+      const countEl = document.getElementById('guestAvailableAssetCount');
+      if (countEl) countEl.textContent = availableAssets.length;
+
+      const gridEl = document.getElementById('guestAvailableAssetGrid');
+      if (gridEl) {
+        if (availableAssets.length === 0) {
+          gridEl.innerHTML = '<div class="sm:col-span-2 lg:col-span-3 text-xs text-slate-500 bg-white/80 border border-slate-200 rounded-xl p-3 text-center">ขณะนี้ไม่มีอุปกรณ์สถานะ "พร้อมใช้งาน" ว่างในคลัง</div>';
+        } else {
+          gridEl.innerHTML = availableAssets.slice(0, 6).map(a => `
+            <div class="bg-white border border-emerald-200/80 rounded-xl p-3 flex items-center justify-between gap-2 shadow-xs">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-mono text-[11px] font-bold text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">${escapeHtml(a.assetTag)}</span>
+                  <span class="text-[11px] text-slate-500 truncate">${escapeHtml(a.category || '')}</span>
+                </div>
+                <p class="text-xs font-bold text-slate-900 truncate mt-1">${escapeHtml(a.name)}</p>
+                <p class="text-[11px] text-slate-500 truncate">${escapeHtml(a.location || 'คลังอุปกรณ์ IT')}</p>
+              </div>
+              <button onclick="openGuestBorrowModal('${escapeHtml(String(a.id))}')" class="px-2.5 py-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition cursor-pointer shrink-0">
+                ขอยืม
+              </button>
+            </div>
+          `).join('');
+        }
+      }
+
+      const q = (document.getElementById('guestBorrowSearch')?.value || '').toLowerCase().trim();
+      const borrowTxs = transactions.filter(t => t.type === 'ยืมอุปกรณ์');
+      const filtered = borrowTxs.filter(t => {
+        return !q || [t.assetTag, t.assetName, t.toUser, t.toDepartment, t.toLocation, t.status, t.notes]
+          .some(v => (v || '').toLowerCase().includes(q));
+      });
+
+      if (!currentUser && guestSubTab === 'borrow') {
+        const footer = document.getElementById('recordCountFooter');
+        if (footer) footer.textContent = `แสดงรายการยืมอุปกรณ์ ${filtered.length} รายการ`;
+      }
+
+      const listEl = document.getElementById('guestBorrowList');
+      const emptyEl = document.getElementById('guestBorrowEmpty');
+      if (!listEl || !emptyEl) return;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+      emptyEl.classList.add('hidden');
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      const getBorrowBadge = (t) => {
+        if (t.status === 'รออนุมัติยืม') return '<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">รออนุมัติยืม</span>';
+        if (t.status === 'ไม่อนุมัติ') return '<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">ไม่อนุมัติ</span>';
+        if (t.status === 'คืนแล้ว') return '<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">คืนแล้ว</span>';
+        const isOverdue = t.dueDate && new Date(toInputDate(t.dueDate)) < today;
+        return isOverdue
+          ? '<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">เกินกำหนดคืน</span>'
+          : '<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">กำลังยืม</span>';
+      };
+
+      listEl.innerHTML = filtered.map(t => `
+        <div class="p-4 sm:p-5 hover:bg-slate-50/70 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">${escapeHtml(t.assetTag)}</span>
+              <span class="font-semibold text-sm text-slate-900">${escapeHtml(t.assetName)}</span>
+              <span class="text-xs text-slate-400">• วันที่ยืม ${formatDateDisplay(t.date)}</span>
+            </div>
+            <div class="text-xs text-slate-600">
+              ผู้ยืม: <span class="font-semibold text-slate-800">${escapeHtml(t.toUser)}</span>
+              ${t.toDepartment ? ` (${escapeHtml(t.toDepartment)})` : ''}
+              ${t.toLocation ? ` • สถานที่: ${escapeHtml(t.toLocation)}` : ''}
+            </div>
+            <div class="text-xs text-slate-500">
+              กำหนดส่งคืน: <span class="font-medium text-slate-700">${formatDateDisplay(t.dueDate)}</span>
+              ${t.returnDate ? ` • <span class="text-emerald-600 font-medium">คืนจริง: ${formatDateDisplay(t.returnDate)}</span>` : ''}
+            </div>
+            ${t.notes ? `<p class="text-xs text-slate-500">เหตุผล: ${escapeHtml(t.notes)}</p>` : ''}
+          </div>
+          <div class="shrink-0 self-start sm:self-center">
+            ${getBorrowBadge(t)}
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function openGuestBorrowModal(preselectAssetId = null) {
+      document.getElementById('guestBorrowForm').reset();
+      refreshLocationOptions();
+
+      const selectEl = document.getElementById('gbFieldAssetId');
+      const availableAssets = assets.filter(a => a.status === 'พร้อมใช้งาน');
+      const unavailableAssets = assets.filter(a => a.status !== 'พร้อมใช้งาน');
+
+      let opts = '<option value="">-- กรุณาเลือกอุปกรณ์ที่พร้อมใช้งาน --</option>';
+      if (availableAssets.length > 0) {
+        opts += `<optgroup label="พร้อมใช้งาน (${availableAssets.length} รายการ)">` +
+          availableAssets.map(a => `<option value="${escapeHtml(String(a.id))}">${escapeHtml(a.assetTag)} - ${escapeHtml(a.name)}${a.location ? ` [${escapeHtml(a.location)}]` : ''}</option>`).join('') +
+          '</optgroup>';
+      }
+      if (unavailableAssets.length > 0) {
+        opts += `<optgroup label="ไม่ว่าง / กำลังใช้งาน (${unavailableAssets.length} รายการ)">` +
+          unavailableAssets.map(a => `<option value="${escapeHtml(String(a.id))}" disabled>${escapeHtml(a.assetTag)} - ${escapeHtml(a.name)} (${escapeHtml(a.status)})</option>`).join('') +
+          '</optgroup>';
+      }
+      selectEl.innerHTML = opts;
+
+      const noAvailHint = document.getElementById('gbNoAvailableHint');
+      if (noAvailHint) noAvailHint.classList.toggle('hidden', availableAssets.length > 0);
+
+      if (preselectAssetId) {
+        selectEl.value = String(preselectAssetId);
+      }
+
+      const today = new Date();
+      const nextWeek = new Date(today);
+      nextWeek.setDate(today.getDate() + 7);
+      document.getElementById('gbFieldDate').value = today.toISOString().split('T')[0];
+      document.getElementById('gbFieldDueDate').value = nextWeek.toISOString().split('T')[0];
+
+      document.getElementById('guestBorrowModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeGuestBorrowModal() {
+      document.getElementById('guestBorrowModal').classList.add('hidden');
+    }
+
+    async function handleSaveGuestBorrow(event) {
+      event.preventDefault();
+      const assetId = document.getElementById('gbFieldAssetId').value;
+      const asset = assets.find(a => String(a.id) === String(assetId));
+      if (!asset) {
+        showToast('กรุณาเลือกอุปกรณ์ที่ต้องการยืม', 'error');
+        return;
+      }
+
+      const startDate = document.getElementById('gbFieldDate').value;
+      const dueDate = document.getElementById('gbFieldDueDate').value;
+      if (dueDate && startDate && dueDate < startDate) {
+        showToast('กำหนดวันส่งคืนต้องไม่น้อยกว่าวันที่เริ่มยืม', 'error');
+        return;
+      }
+
+      const todayIso = new Date().toISOString().split('T')[0];
+      const itemData = {
+        id: 'TX-' + Date.now(),
+        type: 'ยืมอุปกรณ์',
+        date: startDate,
+        assetId: String(asset.id),
+        assetTag: asset.assetTag || '',
+        assetName: asset.name || '',
+        fromUser: asset.location || 'คลังอุปกรณ์ IT',
+        toUser: document.getElementById('gbFieldToUser').value.trim(),
+        toDepartment: document.getElementById('gbFieldToDept').value.trim(),
+        toLocation: document.getElementById('gbFieldToLocation').value.trim(),
+        dueDate: dueDate,
+        returnDate: '',
+        status: 'รออนุมัติยืม',
+        notes: document.getElementById('gbFieldNotes').value.trim(),
+        updatedAt: todayIso
+      };
+
+      const btn = document.getElementById('saveGbBtn');
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>กำลังส่งคำขอ...</span>`;
+
+      try {
+        const url = getGasUrl();
+        if (url) {
+          const response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ entity: 'transactions', action: 'create', data: itemData })
+          });
+          const result = await response.json();
+          if (result.status !== 'success') throw new Error(result.message || 'ส่งคำขอยืมอุปกรณ์ไม่สำเร็จ');
+        }
+
+        transactions.unshift(itemData);
+        if (!url) localStorage.setItem(STORAGE_KEY_TX, JSON.stringify(transactions));
+
+        closeGuestBorrowModal();
+        if (!currentUser) {
+          switchGuestSubTab('borrow');
+        }
+        renderAll();
+        showToast('ส่งคำขอยืมอุปกรณ์เรียบร้อยแล้ว กรุณารอเจ้าหน้าที่ IT อนุมัติ', 'success');
+      } catch (err) {
+        showToast('ส่งคำขอไม่สำเร็จ: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+        lucide.createIcons();
+      }
     }
 
     async function handleChangeAdminPassword(event) {
@@ -2116,7 +2503,7 @@ function createJsonResponse(obj) {
      */
     function renderAll() {
       updateNavBadges();
-      renderGuestTickets();
+      renderGuestPortal();
       renderAssets();
       renderSchedules();
       renderTransactions();
@@ -2152,7 +2539,7 @@ function createJsonResponse(obj) {
         badgeSchedules.classList.toggle('hidden', urgentSchedules === 0);
       }
 
-      const activeBorrows = transactions.filter(t => t.status === 'กำลังยืม').length;
+      const activeBorrows = transactions.filter(t => t.status === 'กำลังยืม' || t.status === 'รออนุมัติยืม').length;
       const badgeTx = document.getElementById('badge-transactions');
       if (badgeTx) {
         badgeTx.textContent = activeBorrows;
@@ -2895,6 +3282,12 @@ function createJsonResponse(obj) {
       empty.classList.add('hidden');
 
       const getTxStatusBadge = (t) => {
+        if (t.status === 'รออนุมัติยืม') {
+          return '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">รออนุมัติยืม</span>';
+        }
+        if (t.status === 'ไม่อนุมัติ') {
+          return '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">ไม่อนุมัติ</span>';
+        }
         if (t.status === 'กำลังยืม') {
           const isOverdue = t.dueDate && new Date(toInputDate(t.dueDate)) < today;
           return isOverdue
@@ -2906,7 +3299,7 @@ function createJsonResponse(obj) {
       };
 
       tbody.innerHTML = filtered.map(t => `
-        <tr class="hover:bg-slate-50/80 transition">
+        <tr class="hover:bg-slate-50/80 transition ${t.status === 'รออนุมัติยืม' ? 'bg-indigo-50/30' : ''}">
           <td class="py-3.5 px-4 whitespace-nowrap text-xs font-medium text-slate-700">${formatDateDisplay(t.date)}</td>
           <td class="py-3.5 px-4 whitespace-nowrap">
             <span class="text-xs font-semibold px-2.5 py-1 rounded-lg ${t.type === 'ยืมอุปกรณ์' ? 'bg-amber-50 text-amber-800' : 'bg-blue-50 text-blue-800'}">${escapeHtml(t.type)}</span>
@@ -2928,6 +3321,10 @@ function createJsonResponse(obj) {
           <td class="py-3.5 px-4 whitespace-nowrap">${getTxStatusBadge(t)}</td>
           <td class="py-3.5 px-4 whitespace-nowrap text-right">
             <div class="inline-flex items-center gap-1">
+              ${t.status === 'รออนุมัติยืม' ? `
+                <button onclick="approveTxBorrow('${escapeHtml(String(t.id))}')" class="px-2.5 py-1.5 text-xs font-medium text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition cursor-pointer">อนุมัติ</button>
+                <button onclick="rejectTxBorrow('${escapeHtml(String(t.id))}')" class="px-2.5 py-1.5 text-xs font-medium text-rose-700 bg-rose-50 hover:bg-rose-100 rounded-lg transition cursor-pointer">ปฏิเสธ</button>
+              ` : ''}
               ${t.status === 'กำลังยืม' ? `<button onclick="markTxReturned('${escapeHtml(String(t.id))}')" class="px-2.5 py-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg transition cursor-pointer">รับคืน</button>` : ''}
               <button onclick="openTxModal('${escapeHtml(String(t.id))}')" class="p-1.5 text-indigo-600 hover:bg-indigo-50 rounded-lg transition cursor-pointer"><i data-lucide="pencil" class="w-4 h-4"></i></button>
               <button onclick="openDeleteModal('transactions', '${escapeHtml(String(t.id))}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg transition cursor-pointer"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
@@ -2937,7 +3334,7 @@ function createJsonResponse(obj) {
       `).join('');
 
       cardList.innerHTML = filtered.map(t => `
-        <div class="p-4 space-y-2.5">
+        <div class="p-4 space-y-2.5 ${t.status === 'รออนุมัติยืม' ? 'bg-indigo-50/30' : ''}">
           <div class="flex items-start justify-between gap-2">
             <div>
               <span class="text-xs font-semibold px-2 py-0.5 rounded ${t.type === 'ยืมอุปกรณ์' ? 'bg-amber-50 text-amber-800' : 'bg-blue-50 text-blue-800'}">${escapeHtml(t.type)}</span>
@@ -2951,7 +3348,11 @@ function createJsonResponse(obj) {
             <div>สถานที่: ${escapeHtml(t.toLocation || '-')}</div>
             ${t.type === 'ยืมอุปกรณ์' ? `<div>กำหนดคืน: ${formatDateDisplay(t.dueDate)}</div>` : ''}
           </div>
-          <div class="flex justify-end gap-2">
+          <div class="flex flex-wrap justify-end gap-2">
+            ${t.status === 'รออนุมัติยืม' ? `
+              <button onclick="approveTxBorrow('${escapeHtml(String(t.id))}')" class="px-3 py-1.5 text-xs font-medium text-white bg-emerald-600 rounded-lg">อนุมัติ</button>
+              <button onclick="rejectTxBorrow('${escapeHtml(String(t.id))}')" class="px-3 py-1.5 text-xs font-medium text-rose-700 bg-rose-50 rounded-lg">ปฏิเสธ</button>
+            ` : ''}
             ${t.status === 'กำลังยืม' ? `<button onclick="markTxReturned('${escapeHtml(String(t.id))}')" class="px-3 py-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 rounded-lg">รับคืน</button>` : ''}
             <button onclick="openTxModal('${escapeHtml(String(t.id))}')" class="px-3 py-1.5 text-xs font-medium text-indigo-700 bg-indigo-50 rounded-lg">แก้ไข</button>
             <button onclick="openDeleteModal('transactions', '${escapeHtml(String(t.id))}')" class="px-3 py-1.5 text-xs font-medium text-rose-700 bg-rose-50 rounded-lg">ลบ</button>
@@ -3142,6 +3543,75 @@ function createJsonResponse(obj) {
 
         renderAll();
         showToast('บันทึกการรับคืนอุปกรณ์เรียบร้อยแล้ว', 'success');
+      } catch (err) {
+        showToast('อัปเดตไม่สำเร็จ: ' + err.message, 'error');
+      }
+    }
+
+    async function approveTxBorrow(id) {
+      if (!requireAdmin()) return;
+      const idx = transactions.findIndex(t => String(t.id) === String(id));
+      if (idx === -1) return;
+      const todayIso = new Date().toISOString().split('T')[0];
+      const updated = { ...transactions[idx], status: 'กำลังยืม', updatedAt: todayIso };
+
+      try {
+        const url = getGasUrl();
+        if (url) {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ entity: 'transactions', action: 'update', data: updated })
+          });
+          const result = await res.json();
+          if (result.status !== 'success') throw new Error(result.message);
+        }
+        transactions[idx] = updated;
+        if (!url) localStorage.setItem(STORAGE_KEY_TX, JSON.stringify(transactions));
+
+        const aIdx = assets.findIndex(a => String(a.id) === String(updated.assetId));
+        if (aIdx !== -1) {
+          assets[aIdx] = {
+            ...assets[aIdx],
+            assignee: updated.toUser,
+            department: updated.toDepartment || assets[aIdx].department,
+            location: updated.toLocation || assets[aIdx].location,
+            status: 'กำลังใช้งาน',
+            updatedAt: todayIso
+          };
+          await syncAssetUpdate(assets[aIdx]);
+        }
+
+        renderAll();
+        showToast('อนุมัติคำขอยืมและอัปเดตสถานะอุปกรณ์เรียบร้อยแล้ว', 'success');
+      } catch (err) {
+        showToast('อนุมัติไม่สำเร็จ: ' + err.message, 'error');
+      }
+    }
+
+    async function rejectTxBorrow(id) {
+      if (!requireAdmin()) return;
+      const idx = transactions.findIndex(t => String(t.id) === String(id));
+      if (idx === -1) return;
+      const todayIso = new Date().toISOString().split('T')[0];
+      const updated = { ...transactions[idx], status: 'ไม่อนุมัติ', updatedAt: todayIso };
+
+      try {
+        const url = getGasUrl();
+        if (url) {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ entity: 'transactions', action: 'update', data: updated })
+          });
+          const result = await res.json();
+          if (result.status !== 'success') throw new Error(result.message);
+        }
+        transactions[idx] = updated;
+        if (!url) localStorage.setItem(STORAGE_KEY_TX, JSON.stringify(transactions));
+
+        renderAll();
+        showToast('บันทึกปฏิเสธคำขอยืมเรียบร้อยแล้ว', 'info');
       } catch (err) {
         showToast('อัปเดตไม่สำเร็จ: ' + err.message, 'error');
       }
